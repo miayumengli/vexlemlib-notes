@@ -1731,6 +1731,7 @@ addEventListener('hashchange',()=>{
 });
 const m=/^#part([1-7])$/.exec(location.hash);
 show(m?m[1]:'1',false);
+if(m){const toTop=()=>window.scrollTo(0,0);setTimeout(toTop,0);addEventListener('load',()=>setTimeout(toTop,0),{once:true});}
 </script>
 </body>
 </html>
