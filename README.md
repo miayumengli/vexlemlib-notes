@@ -10,6 +10,7 @@ Team study notes on six VEX V5 programming tutorials: installing the PROS toolch
 |---|---|
 | `index.html` | The whole page |
 | `frames/` | 95 JPEG frames used as figures |
+| `slides.html` | The official LemLib tutorial as a 50-slide deck, images embedded |
 
 ## Credit
 
