@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PROS and LemLib Notes</title>
-<meta name="description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine. Every frame links to the video second it came from.">
+<meta name="description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine, plus the official LemLib tutorial condensed as a reference. Every frame links to the video second it came from.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%2316243F%22%2F%3E%3Cpath%20d%3D%22M13%2045%20L28%2019%20L38%2035%20L51%2019%22%20fill%3D%22none%22%20stroke%3D%22%23C94921%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PROS and LemLib Notes">
-<meta property="og:description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine. Every frame links to the video second it came from.">
+<meta property="og:description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine, plus the official LemLib tutorial condensed as a reference. Every frame links to the video second it came from.">
 <meta property="og:url" content="https://miayumengli.github.io/vexlemlib-notes/">
 <meta property="og:image" content="https://miayumengli.github.io/vexlemlib-notes/frames/p3-24-full-run.jpg">
 <meta property="og:image:width" content="1000">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PROS &amp; LemLib study notes">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PROS and LemLib Notes">
-<meta name="twitter:description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine. Every frame links to the video second it came from.">
+<meta name="twitter:description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine, plus the official LemLib tutorial condensed as a reference. Every frame links to the video second it came from.">
 <meta name="twitter:image" content="https://miayumengli.github.io/vexlemlib-notes/frames/p3-24-full-run.jpg">
 <meta name="twitter:image:alt" content="A VEX V5 robot on a tiled field beside a taped-out autonomous route marked with turn and intake points.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +77,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;
 .tabs button[aria-selected="true"] b{color:#8FB6D8}
 .tabsep{width:1px;height:1.2rem;background:var(--line);margin:0 .35rem}
 .tabs button:focus-visible{outline:2px solid var(--accent-solid);outline-offset:2px}
+.tabs{gap:.55rem}
+.tabgroup{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;
+  padding:.3rem .55rem;border:1px solid var(--line);border-radius:14px;
+  background:var(--bg)}
+.tglabel{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;padding:0 .3rem;white-space:nowrap}
+.tabgroup.official{border-color:var(--accent-solid);background:#FBF1EC}
+.tabgroup.official .tglabel{color:var(--accent-solid)}
+.tabgroup.official button{border-color:#E7C4B4;color:#9A3D20}
+.tabgroup.official button[aria-selected="true"]{background:var(--accent-solid);
+  border-color:var(--accent-solid);color:#fff}
+.tabgroup.official button[aria-selected="true"] b{color:#FFD9C9}
+#part7 .card{border-top:3px solid var(--accent-solid)}
 
 .hero{background:var(--surface);border-bottom:1px solid var(--line)}
 .hero .wrap{padding-block:3rem 2.4rem}
@@ -163,8 +176,8 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><div class="brand">PROS &amp; LemLib<span>Team study notes on six tutorials</span></div><div class="tabs" role="tablist"><button data-part="1" role="tab" aria-selected="false"><b>1</b> Getting started · 439B</button><button data-part="2" role="tab" aria-selected="false"><b>2</b> PID &amp; odometry · 439B</button><button data-part="3" role="tab" aria-selected="false"><b>3</b> Autonomous · 439B</button><span class="tabsep" aria-hidden="true"></span><button data-part="4" role="tab" aria-selected="false"><b>4</b> LemLib setup · 57249C</button><button data-part="5" role="tab" aria-selected="false"><b>5</b> All-in-one install · 439B</button><button data-part="6" role="tab" aria-selected="false"><b>6</b> World-class auton · 10B</button></div></div></div>
-<div class="hero"><div class="wrap"><p class="eyebrow">VEX V5 · Push Back</p><h1>Programming a V5 robot, <em>start to finish</em></h1><p class="lede">Six videos, from installing VS Code to an autonomous routine that scored at a signature event. The first three are one series, taken in order. The last three cover the same ground differently, and go further at the end. These are our team’s notes on all of them — the steps, the code, and the places where the video and the screen disagree.</p><p class="credit"><b>Where this comes from.</b> Every screenshot, port number and line of code here is taken from tutorials made by other teams: <b>Edward of team 439B</b> on <b>STEAM Labs</b> (parts 1–3 and 5), <b>Benny of team 57249C</b> on <b>BennyBuildsRobots</b> (part 4), and <b>Ethan of team 10B</b> on <b>Burnout Robotics</b> (part 6). This is a study aid, not a replacement — every frame links to the second of the video it came from.</p></div></div>
+<div class="topbar"><div class="wrap"><div class="brand">PROS &amp; LemLib<span>Team study notes on six tutorials + the official docs</span></div><nav class="tabs" role="tablist"><div class="tabgroup"><span class="tglabel">Team notes · 439B series</span><button data-part="1" role="tab" aria-selected="false"><b>1</b> Getting started</button><button data-part="2" role="tab" aria-selected="false"><b>2</b> PID &amp; odometry</button><button data-part="3" role="tab" aria-selected="false"><b>3</b> Autonomous</button></div><div class="tabgroup"><span class="tglabel">Other takes</span><button data-part="4" role="tab" aria-selected="false"><b>4</b> LemLib setup · 57249C</button><button data-part="5" role="tab" aria-selected="false"><b>5</b> All-in-one install · 439B</button><button data-part="6" role="tab" aria-selected="false"><b>6</b> World-class auton · 10B</button></div><div class="tabgroup official"><span class="tglabel">The reference</span><button data-part="7" role="tab" aria-selected="false"><b>&#9733;</b> Official LemLib tutorial</button></div></nav></div></div>
+<div class="hero"><div class="wrap"><p class="eyebrow">VEX V5 · Push Back</p><h1>Programming a V5 robot, <em>start to finish</em></h1><p class="lede">Six videos, from installing VS Code to an autonomous routine that scored at a signature event. The first three are one series, taken in order. The last three cover the same ground differently, and go further at the end. These are our team’s notes on all of them — the steps, the code, and the places where the video and the screen disagree. The official LemLib tutorial sits apart under its own tab: the reference the videos are checked against.</p><p class="credit"><b>Where this comes from.</b> Every screenshot, port number and line of code here is taken from tutorials made by other teams: <b>Edward of team 439B</b> on <b>STEAM Labs</b> (parts 1–3 and 5), <b>Benny of team 57249C</b> on <b>BennyBuildsRobots</b> (part 4), and <b>Ethan of team 10B</b> on <b>Burnout Robotics</b> (part 6). This is a study aid, not a replacement — every frame links to the second of the video it came from. The reference tab is different: it is our condensed copy of the official LemLib tutorial at lemlib.readthedocs.io.</p></div></div>
 <div class="wrap">
 <section id="part1" class="part" hidden>
 <header class="part-head"><p class="eyebrow">Part 1 of the 439B series</p><h2>Getting Started with PROS</h2><p class="src">Edward, team 439B · STEAM Labs — every frame below links into <a href="https://www.youtube.com/watch?v=LdUyBrVeLps" target="_blank" rel="noopener">the original video</a>.</p></header>
@@ -1462,6 +1475,244 @@ chassis.setPose(0, 0, chassis.getPose().theta - 180);</code></pre>
 </ul>
 </article>
 </section>
+<section id="part7" class="part" hidden>
+<header class="part-head"><p class="eyebrow">The source itself</p><h2>The Official LemLib Tutorial</h2><p class="src">Condensed from the eight-step tutorial at <a href="https://lemlib.readthedocs.io/en/stable/tutorials" target="_blank" rel="noopener">lemlib.readthedocs.io</a> — the documentation the videos above work from. No video frames here: the code is the docs' own, and the videos in tabs 2, 4 and 5 walk the same steps on real robots.</p></header>
+<article class="card">
+<h4>The eight steps, in order</h4>
+<p class="sub">Each depends on the one before it: you can't tune PID until the chassis is configured, and you can't run motions until PID is tuned.</p>
+<dl class="defs">
+<dt>1 · Getting started</dt><dd>Install the toolchain and the library</dd>
+<dt>2 · Configuration</dt><dd>Drivetrain, odometry and chassis — where most mistakes happen</dd>
+<dt>3 · Driver control</dt><dd>Joysticks and drive modes</dd>
+<dt>4 · PID tuning</dt><dd>Make motions smooth and accurate</dd>
+<dt>5 · Angular motion</dt><dd>Turns and swings</dd>
+<dt>6 · Lateral motion</dt><dd>Move to point and pose</dd>
+<dt>7 · Pure pursuit</dt><dd>Follow generated paths</dd>
+<dt>8 · Motion chaining</dt><dd>Link motions without stopping</dd>
+</dl>
+<aside class="note"><b>The coordinate frame</b> +X right, +Y forward, both in inches. Heading 0° faces +Y and increases clockwise. A pose is the triple (x, y, θ) — set it with setPose, read it with getPose.</aside>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">Step 1</p><h3>Getting started</h3><p>VS Code, PROS, clangd, then two commands.</p></div></div>
+<article class="card">
+<h4>Install the toolchain, then the library</h4>
+<p class="sub">Create a v5 project on kernel 4.2.0, then run these in the PROS integrated terminal.</p>
+<pre class="code"><code>pros c add-depot LemLib \
+  https://raw.githubusercontent.com/LemLib/LemLib/depot/stable.json
+pros c apply LemLib
+
+#include "lemlib/api.hpp" // IWYU pragma: keep   &lt;- top of main.cpp</code></pre>
+<ul class="points">
+<li><b>clangd over the C/C++ extension</b> — the docs recommend it for speed; it installs itself when you first open main.cpp.</li>
+<li><b>The IWYU comment</b> only silences an unused-include warning.</li>
+<li><b>The example project</b> at github.com/LemLib/LemLib (src/main.cpp, stable branch) is a complete working reference.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">Step 2</p><h3>Configuration</h3><p>"Most mistakes happen during configuration, so pay close attention."</p></div></div>
+<article class="card">
+<h4>Motors: port, direction, cartridge</h4>
+<p class="sub">Reversed motors get a negative port. Left spinning clockwise under positive voltage is reversed; on the right, counter-clockwise is.</p>
+<pre class="code"><code>pros::MotorGroup left_motors({-1, 2, -3}, pros::MotorGearset::blue);
+pros::MotorGroup right_motors({4, -5, 6}, pros::MotorGearset::green);</code></pre>
+<div class="tiles">
+<div class="tile"><span class="tl">Red</span><strong>100</strong><span class="ts2">rpm</span></div>
+<div class="tile"><span class="tl">Green</span><strong>200</strong><span class="ts2">rpm</span></div>
+<div class="tile"><span class="tl">Blue</span><strong>600</strong><span class="ts2">rpm</span></div>
+</div>
+<aside class="note"><b>File scope</b> Motors, sensors and the chassis are created outside any function, near the top of the file.</aside>
+</article>
+<article class="card">
+<h4>The Drivetrain object, and real wheel sizes</h4>
+<p class="sub">Track width is wheel-centre to wheel-centre. Marketed wheel sizes are wrong, so use LemLib's constants.</p>
+<pre class="code"><code>lemlib::Drivetrain drivetrain(&amp;left_motors, &amp;right_motors,
+                              10,                        // track width (in)
+                              lemlib::Omniwheel::NEW_4,  // wheel type
+                              360,                       // drivetrain rpm
+                              2);                        // horizontal drift</code></pre>
+<ul class="points">
+<li><b>The constants hold actual diameters</b> — NEW_2 is really 2.125″, OLD_4 is 4.18″, and every size has a half-cut variant (NEW_275_HALF = 2.744″). A custom wheel takes a raw number.</li>
+<li><b>Horizontal drift</b> starts at 2 — the same 2-for-omni / 8-for-traction rule the caveats box below settles.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Pick a tracking setup</h4>
+<p class="sub">Odometry fuses an IMU with tracking wheels (or internal motor encoders).</p>
+<dl class="defs">
+<dt>Heading</dt><dd>Best: 1× IMU. Acceptable: 2× parallel wheels. Avoid IMEs.</dd>
+<dt>Forward (Y)</dt><dd>Best: 1× vertical tracking wheel. Acceptable: IMEs.</dd>
+<dt>Sideways (X)</dt><dd>Best: 1× horizontal tracking wheel. Acceptable: traction wheels. Avoid an all-omni drive with none.</dd>
+</dl>
+<aside class="note"><b>Optimal</b> 1× IMU + 1× vertical wheel + 1× horizontal wheel. Vertical wheels sit parallel to the drive wheels, horizontal ones perpendicular.</aside>
+</article>
+<article class="card">
+<h4>Encoders: check the direction before trusting it</h4>
+<p class="sub">Optical Shaft Encoder (ADI pairs A/B, C/D, E/F, G/H) or V5 Rotation Sensor — accuracy is the same. Print the values, then push the robot.</p>
+<pre class="code"><code>void initialize() {
+    pros::lcd::initialize();
+    while (true) {   // TEMPORARY — remove when done
+        pros::lcd::print(0, "ADI: %i", v_enc.get_value());
+        pros::lcd::print(1, "Rot: %i", h_enc.get_position());
+        pros::delay(10);
+    }
+}</code></pre>
+<ul class="points">
+<li><b>Push forward</b> → the vertical value must increase. <b>Push right</b> → the horizontal value must increase.</li>
+<li><b>Decreasing?</b> Reverse it — ADI: trailing true; Rotation: negative port.</li>
+<li><b>Frozen or over 1,000,000</b> → wrong ports.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Offsets, then assemble and calibrate</h4>
+<p class="sub">The offset is the perpendicular distance from the wheel to the tracking centre. Vertical: left −, right +. Horizontal: back −, front +.</p>
+<pre class="code"><code>lemlib::TrackingWheel horizontal(&amp;h_enc, lemlib::Omniwheel::NEW_275, -5.75);
+lemlib::TrackingWheel vertical(&amp;v_enc, lemlib::Omniwheel::NEW_275, -2.5);
+
+// vert1, vert2, horiz1, horiz2, imu — nullptr for what you don't have
+lemlib::OdomSensors sensors(&amp;vertical, nullptr, &amp;horizontal, nullptr, &amp;imu);
+
+lemlib::Chassis chassis(drivetrain, lateral_controller,
+                        angular_controller, sensors);
+
+void initialize() {
+    pros::lcd::initialize();
+    chassis.calibrate();   // zeroes the IMU and starts odometry
+}</code></pre>
+<aside class="note"><b>Always calibrate()</b> in initialize(), and keep the template's pose-printing task — it is how every number in tabs 3 and 6 was read.</aside>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">Step 3</p><h3>Driver control</h3><p>A forever loop: read the sticks, call one drive method, delay.</p></div></div>
+<article class="card">
+<h4>Three drive modes, one pattern</h4>
+<p class="sub">There is no right mode — the docs say to let the driver pick what feels best.</p>
+<dl class="defs">
+<dt>tank(leftY, rightY)</dt><dd>Left stick drives the left wheels, right stick the right.</dd>
+<dt>arcade(throttle, turn)</dt><dd>One axis forward/back, one turning. Most popular.</dd>
+<dt>curvature(throttle, curve)</dt><dd>Throttle plus arc curvature — smoother through turns.</dd>
+</dl>
+<pre class="code"><code>void opcontrol() {
+    while (true) {
+        int y = ctrl.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+        int x = ctrl.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+        chassis.arcade(y, x);
+        pros::delay(25);
+    }
+}</code></pre>
+</article>
+<article class="card">
+<h4>Optional: priority and input scaling</h4>
+<p class="sub">Two refinements the videos never reach.</p>
+<pre class="code"><code>// when throttle + steer exceed 127, desaturateBias (0–1) picks who yields
+chassis.arcade(y, x, false, 0.75);   // bias steering slightly; 0.5 default
+
+// expo curves: small movements gentler, top speed untouched
+lemlib::ExpoDriveCurve throttle_curve(3, 10, 1.019); // deadband, min out, gain
+lemlib::ExpoDriveCurve steer_curve(3, 10, 1.019);
+lemlib::Chassis chassis(drivetrain, lateral_controller, angular_controller,
+                        sensors, &amp;throttle_curve, &amp;steer_curve);</code></pre>
+<aside class="note"><b>Tank users</b> only the throttle curve applies.</aside>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">Step 4</p><h3>PID tuning</h3><p>Two controllers: lateral in inches, angular in degrees. Same method as tab 2.</p></div></div>
+<article class="card">
+<h4>The nine ControllerSettings values</h4>
+<p class="sub">kP and kD do the work. Everything else is zeroed while you tune them.</p>
+<pre class="code"><code>lemlib::ControllerSettings angular_controller(
+    2,    // kP — raise until it oscillates
+    0,    // kI — last resort only
+    10,   // kD — raise until the oscillation stops
+    3,    // anti-windup range
+    1,    // small error range (deg / in)
+    100,  // small error timeout (ms)
+    3,    // large error range
+    500,  // large error timeout (ms)
+    0);   // slew (max acceleration)</code></pre>
+<ul class="points">
+<li><b>Tune angular with</b> turnToHeading(90, 100000), <b>lateral with</b> moveToPoint(0, 48, 100000) — huge timeouts so nothing exits early and hides an oscillation.</li>
+<li><b>Repeat</b> raise-kP / raise-kD until no amount of kD settles it, then back kP off.</li>
+</ul>
+</article>
+<article class="card">
+<h4>kI, slew, and the exit conditions</h4>
+<p class="sub">All three come after kP and kD, and only if a real problem remains.</p>
+<ul class="points">
+<li><b>kI</b> run motions (angular 10–180°, lateral 5–48″), record the average steady-state error, set anti-windup to that × 1.5, then raise kI. Outside the anti-windup range the integral resets to 0.</li>
+<li><b>Slew</b> limits acceleration — for wheel slip (no vertical wheel) or tipping. Start at 127, lower until the problem stops; 0 disables. Angular slew is almost never needed.</li>
+<li><b>Exit conditions</b> a motion ends within the small range for its timeout, the large range for its timeout, or at the per-call timeout — the safety net for collisions.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">5</span><div><p class="eyebrow">Steps 5 &amp; 6</p><h3>Angular and lateral motion</h3><p>Every motion takes a timeout, an optional params struct, and an async flag.</p></div></div>
+<article class="card">
+<h4>The motion set</h4>
+<p class="sub">Angular motions use the angular PID alone; lateral motions use both.</p>
+<dl class="defs">
+<dt>turnToHeading(deg, ms)</dt><dd>Turn in place to an absolute heading.</dd>
+<dt>turnToPoint(x, y, ms)</dt><dd>Face a field point — keep points more than 10″ away.</dd>
+<dt>swingToHeading / swingToPoint</dt><dd>Pivot with one side of the drive locked.</dd>
+<dt>moveToPoint(x, y, ms)</dt><dd>Fastest route to a coordinate; heading uncontrolled. Prefer it.</dd>
+<dt>moveToPose(x, y, θ, ms)</dt><dd>Arrive on a chosen heading via a boomerang curve. Slower; use when the end angle matters.</dd>
+</dl>
+<pre class="code"><code>chassis.turnToHeading(270, 4000, {.maxSpeed = 120}, true); // async
+chassis.moveToPoint(20, 15, 4000, {.forwards = false});
+chassis.moveToPose(0, 0, 0, 4000, {.lead = 0.3, .horizontalDrift = 8});</code></pre>
+<ul class="points">
+<li><b>lead</b> scales the boomerang's carrot point — bigger is a wider turn. Tab 6's verdict: "lead is way more important" than drift.</li>
+<li><b>async = true</b> runs in the background; pair it with isInMotion() / cancelMotion() to run an intake or lift mid-drive, or to exit on your own condition.</li>
+</ul>
+</article>
+<article class="card">
+<h4>A full routine, the docs' way</h4>
+<p class="sub">setPose first, realistic timeouts, blocking motions in sequence.</p>
+<pre class="code"><code>void autonomous() {
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, 24, 2000);
+    chassis.turnToHeading(90, 1500);
+    chassis.moveToPose(24, 24, 90, 3000);
+    chassis.moveToPoint(24, 4, 2000, {.forwards = false});
+}</code></pre>
+</article>
+<div class="chapter"><span class="num">6</span><div><p class="eyebrow">Steps 7 &amp; 8</p><h3>Pure pursuit and chaining</h3><p>Follow a drawn path, or link motions so they never stop.</p></div></div>
+<article class="card">
+<h4>Pure pursuit: draw at path.jerryio, follow by name</h4>
+<p class="sub">A circle of radius "lookahead" around the robot; it drives toward where the circle crosses the path.</p>
+<pre class="code"><code>// "example.txt" in static/ -&gt; token example_txt
+ASSET(example_txt);
+
+void autonomous() {
+    chassis.setPose(0, 0, 0);
+    chassis.follow(example_txt, 15, 2000);        // lookahead 15″
+    chassis.follow(example2_txt, 15, 2000, false); // backwards
+}</code></pre>
+<ul class="points">
+<li><b>Lookahead</b> smaller follows closer, larger is looser but faster. Start at 10–15″.</li>
+<li><b>In path.jerryio</b> select the LemLib format (top right) and save the .txt into the project's static/ folder. The planner auto-slows at corners and the end.</li>
+<li><b>Start at the path's start</b> — begin near the checkered-flag end and the robot will barely move.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Motion chaining: minSpeed and earlyExitRange</h4>
+<p class="sub">Faster to write and run than a tuned path, at some cost in accuracy — the same pair tab 6 uses on a real routine.</p>
+<pre class="code"><code>// don't fully stop at the midpoint; exit 8″ early
+chassis.moveToPose(48, -24, 90, 2000, {.minSpeed = 72, .earlyExitRange = 8});
+chassis.moveToPose(64, 3, 0, 2000);
+
+// pre-aim fast, then flow into the move
+chassis.swingToHeading(90, 500, {.minSpeed = 127, .earlyExitRange = 20});
+chassis.moveToPose(120, 10, 0, 1000);</code></pre>
+<ul class="points">
+<li><b>minSpeed</b> keeps the robot moving between motions — it overrides slew, PID and maxSlipSpeed, but never maxSpeed.</li>
+<li><b>earlyExitRange</b> is degrees for turns, inches for lateral motions.</li>
+<li><b>cancelMotion()</b> ends a motion on your own condition — a ball detected, a sensor threshold.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The docs' own habits</h4>
+<p class="sub">The closing advice, condensed.</p>
+<ul class="points">
+<li><b>Tune kP &amp; kD first</b>; touch kI and slew only if a real problem remains.</li>
+<li><b>Prefer moveToPoint</b> over moveToPose unless the end heading matters.</li>
+<li><b>Build autons one motion at a time</b>, testing each before adding the next.</li>
+<li><b>Keep the pose readout</b> on the brain to verify odometry while testing.</li>
+</ul>
+</article>
+</section>
+
 </div>
 <div class="caveats"><div class="wrap"><h2>What these notes do not verify</h2><p class="sub">Read this before you copy a number into your own project.</p><dl class="defs"><dt>Every port, coordinate and constant belongs to that robot.</dt><dd>Port maps, track widths, PID gains, field coordinates and hue ranges came from four different robots. Read your own off the brain.</dd><dt>One value here deliberately contradicts its video.</dt><dd>horizontalDrift is 2 for omni wheels and 8 for traction. Part 2 says it the other way round and sets 8 on an omni drive. Parts 5 and 6 state it correctly, and so does LemLib’s source.</dd><dt>horizontalDrift is the only thing anyone checked against LemLib.</dt><dd>Everything else — argument order, defaults, enum names — is as the frames show it, nothing more. The six videos also span several LemLib versions, so a signature may have changed since.</dd><dt>The videos disagree with each other in places.</dt><dd>Part 1 has left = 3, 4, 5 while part 2 has left = 8, 9, 10. Parts 1 and 5 solve the pneumatic toggle two different ways. Neither is wrong; they are different robots and different habits.</dd><dt>Some things come from the screen, not the narration.</dt><dd>.direction on part 3’s second 180° turn, and move(−127) in its red branch. The spoken version omits the first and gets the second backwards.</dd><dt>A few frames catch a file mid-edit.</dt><dd>Part 4’s drivetrain screenshot still shows template values he changes moments later, and part 5 walks through LemLib’s example without configuring a real robot. Both are flagged where they appear.</dd><dt>Code was read off video frames, not from a repository.</dt><dd>Each block was transcribed from the screenshot beside it, and every timestamp links to the exact second.</dd><dt>A few notes are ours, not theirs.</dt><dd>Declaring flagState outside the while loop, the warning about stale template comments, and the comparison of the two toggle approaches. All marked where they appear.</dd></dl></div></div>
 <div class="wrap"><p class="foot">Built from 1,000&nbsp;px frames captured from the six videos. Parts 1 to 3 also exist as PowerPoint decks alongside these notes.</p></div>
@@ -1476,9 +1727,9 @@ function show(id,push){
 }
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.part,true)));
 addEventListener('hashchange',()=>{
-  const m=/^#part([1-6])$/.exec(location.hash); if(m) show(m[1],false);
+  const m=/^#part([1-7])$/.exec(location.hash); if(m) show(m[1],false);
 });
-const m=/^#part([1-6])$/.exec(location.hash);
+const m=/^#part([1-7])$/.exec(location.hash);
 show(m?m[1]:'1',false);
 </script>
 </body>
