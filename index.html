@@ -1532,6 +1532,7 @@ pros::MotorGroup right_motors({4, -5, 6}, pros::MotorGearset::green);</code></pr
 <li><b>The constants hold actual diameters</b> — NEW_2 is really 2.125″, OLD_4 is 4.18″, and every size has a half-cut variant (NEW_275_HALF = 2.744″). A custom wheel takes a raw number.</li>
 <li><b>Horizontal drift</b> starts at 2 — the same 2-for-omni / 8-for-traction rule the caveats box below settles.</li>
 </ul>
+<div class="shots"><figure class="shot"><img src="official/track_width.png" alt="Track width measured between the centers of the left and right wheels" loading="lazy"><figcaption>Track width: wheel-center to wheel-center</figcaption></figure></div>
 </article>
 <article class="card">
 <h4>Pick a tracking setup</h4>
@@ -1542,6 +1543,7 @@ pros::MotorGroup right_motors({4, -5, 6}, pros::MotorGearset::green);</code></pr
 <dt>Sideways (X)</dt><dd>Best: 1× horizontal tracking wheel. Acceptable: traction wheels. Avoid an all-omni drive with none.</dd>
 </dl>
 <aside class="note"><b>Optimal</b> 1× IMU + 1× vertical wheel + 1× horizontal wheel. Vertical wheels sit parallel to the drive wheels, horizontal ones perpendicular.</aside>
+<div class="shots"><figure class="shot"><img src="official/tracking_wheel.png" alt="A tracking wheel: a free-spinning wheel with an encoder attached" loading="lazy"><figcaption>A tracking wheel — a free wheel with an encoder attached</figcaption></figure></div>
 </article>
 <article class="card">
 <h4>Encoders: check the direction before trusting it</h4>
@@ -1577,6 +1579,7 @@ void initialize() {
     chassis.calibrate();   // zeroes the IMU and starts odometry
 }</code></pre>
 <aside class="note"><b>Always calibrate()</b> in initialize(), and keep the template's pose-printing task — it is how every number in tabs 3 and 6 was read.</aside>
+<div class="shots"><figure class="shot"><img src="official/tracking_wheel_distance.png" alt="Three tracking wheels with their offsets from the tracking center" loading="lazy"><figcaption>Offsets: the perpendicular distance from each wheel to the tracking center</figcaption></figure></div>
 </article>
 <div class="chapter"><span class="num">3</span><div><p class="eyebrow">Step 3</p><h3>Driver control</h3><p>A forever loop: read the sticks, call one drive method, delay.</p></div></div>
 <article class="card">
@@ -1608,6 +1611,7 @@ lemlib::ExpoDriveCurve steer_curve(3, 10, 1.019);
 lemlib::Chassis chassis(drivetrain, lateral_controller, angular_controller,
                         sensors, &amp;throttle_curve, &amp;steer_curve);</code></pre>
 <aside class="note"><b>Tank users</b> only the throttle curve applies.</aside>
+<div class="shots"><figure class="shot"><img src="official/curve.jpeg" alt="Exponential input curve: controller input versus drivetrain output" loading="lazy"><figcaption>The expo curve: gentle near center, full power at the ends</figcaption></figure></div>
 </article>
 <div class="chapter"><span class="num">4</span><div><p class="eyebrow">Step 4</p><h3>PID tuning</h3><p>Two controllers: lateral in inches, angular in degrees. Same method as tab 2.</p></div></div>
 <article class="card">
@@ -1627,6 +1631,7 @@ lemlib::Chassis chassis(drivetrain, lateral_controller, angular_controller,
 <li><b>Tune angular with</b> turnToHeading(90, 100000), <b>lateral with</b> moveToPoint(0, 48, 100000) — huge timeouts so nothing exits early and hides an oscillation.</li>
 <li><b>Repeat</b> raise-kP / raise-kD until no amount of kD settles it, then back kP off.</li>
 </ul>
+<div class="shots"><figure class="shot"><img src="official/pd_tuning_flowchart.png" alt="Flowchart for tuning kP and kD" loading="lazy"><figcaption>The kP / kD tuning flowchart — repeat until no amount of kD stops the oscillation</figcaption></figure></div>
 </article>
 <article class="card">
 <h4>kI, slew, and the exit conditions</h4>
@@ -1636,6 +1641,7 @@ lemlib::Chassis chassis(drivetrain, lateral_controller, angular_controller,
 <li><b>Slew</b> limits acceleration — for wheel slip (no vertical wheel) or tipping. Start at 127, lower until the problem stops; 0 disables. Angular slew is almost never needed.</li>
 <li><b>Exit conditions</b> a motion ends within the small range for its timeout, the large range for its timeout, or at the per-call timeout — the safety net for collisions.</li>
 </ul>
+<div class="shots"><figure class="shot"><img src="official/i_tuning_flowchart.png" alt="Flowchart for tuning kI" loading="lazy"><figcaption>The kI tuning flowchart</figcaption></figure></div>
 </article>
 <div class="chapter"><span class="num">5</span><div><p class="eyebrow">Steps 5 &amp; 6</p><h3>Angular and lateral motion</h3><p>Every motion takes a timeout, an optional params struct, and an async flag.</p></div></div>
 <article class="card">
@@ -1655,6 +1661,7 @@ chassis.moveToPose(0, 0, 0, 4000, {.lead = 0.3, .horizontalDrift = 8});</code></
 <li><b>lead</b> scales the boomerang's carrot point — bigger is a wider turn. Tab 6's verdict: "lead is way more important" than drift.</li>
 <li><b>async = true</b> runs in the background; pair it with isInMotion() / cancelMotion() to run an intake or lift mid-drive, or to exit on your own condition.</li>
 </ul>
+<div class="shots two"><figure class="shot"><img src="official/swing-turn.svg" alt="A swing turn pivots around one locked side" loading="lazy"><figcaption>A swing turn — one side stays locked</figcaption></figure><figure class="shot"><img src="official/move-to-point.svg" alt="moveToPoint drives straight toward the target point" loading="lazy"><figcaption>moveToPoint: fastest route, heading uncontrolled</figcaption></figure><figure class="shot"><img src="official/move-to-pose.svg" alt="moveToPose follows a boomerang curve onto a chosen heading" loading="lazy"><figcaption>moveToPose: a boomerang curve onto the heading</figcaption></figure></div>
 </article>
 <article class="card">
 <h4>A full routine, the docs' way</h4>
@@ -1684,6 +1691,7 @@ void autonomous() {
 <li><b>In path.jerryio</b> select the LemLib format (top right) and save the .txt into the project's static/ folder. The planner auto-slows at corners and the end.</li>
 <li><b>Start at the path's start</b> — begin near the checkered-flag end and the robot will barely move.</li>
 </ul>
+<div class="shots two"><figure class="shot"><img src="official/pursuit.gif" alt="Animation of pure pursuit: the lookahead circle intersecting the path" loading="lazy"><figcaption>The lookahead circle chasing its intersection with the path</figcaption></figure><figure class="shot"><img src="official/custom_speed.gif" alt="Animation of setting per-waypoint speeds in path.jerryio" loading="lazy"><figcaption>Per-waypoint speeds on the graph at the bottom of path.jerryio</figcaption></figure></div>
 </article>
 <article class="card">
 <h4>Motion chaining: minSpeed and earlyExitRange</h4>
@@ -1700,6 +1708,7 @@ chassis.moveToPose(120, 10, 0, 1000);</code></pre>
 <li><b>earlyExitRange</b> is degrees for turns, inches for lateral motions.</li>
 <li><b>cancelMotion()</b> ends a motion on your own condition — a ball detected, a sensor threshold.</li>
 </ul>
+<div class="shots two"><figure class="shot"><img src="official/boomerang-chaining-around-obstacle-with-coords.svg" alt="Two chained moveToPose motions around an obstacle, with coordinates" loading="lazy"><figcaption>The obstacle chain, with coordinates</figcaption></figure><figure class="shot"><img src="official/chain-with-turn.svg" alt="A fast swing turn flowing into a moveToPose" loading="lazy"><figcaption>Pre-aim with a fast swing, then flow into the move</figcaption></figure></div>
 </article>
 <article class="card">
 <h4>The docs' own habits</h4>
