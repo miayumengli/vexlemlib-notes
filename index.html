@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROS and LemLib Notes</title>
+<meta name="description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine. Every frame links to the video second it came from.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%2316243F%22%2F%3E%3Cpath%20d%3D%22M13%2045%20L28%2019%20L38%2035%20L51%2019%22%20fill%3D%22none%22%20stroke%3D%22%23C94921%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PROS and LemLib Notes">
+<meta property="og:description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine. Every frame links to the video second it came from.">
+<meta property="og:url" content="https://miayumengli.github.io/vexlemlib-notes/">
+<meta property="og:image" content="https://miayumengli.github.io/vexlemlib-notes/frames/p3-24-full-run.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="562">
+<meta property="og:image:alt" content="A VEX V5 robot on a tiled field beside a taped-out autonomous route marked with turn and intake points.">
+<meta property="og:site_name" content="PROS &amp; LemLib study notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PROS and LemLib Notes">
+<meta name="twitter:description" content="Team study notes on six PROS and LemLib tutorials: installing the toolchain, tuning odometry and PID, and building a VEX V5 autonomous routine. Every frame links to the video second it came from.">
+<meta name="twitter:image" content="https://miayumengli.github.io/vexlemlib-notes/frames/p3-24-full-run.jpg">
+<meta name="twitter:image:alt" content="A VEX V5 robot on a tiled field beside a taped-out autonomous route marked with turn and intake points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Document-level defaults. */
+:root{color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,
+  Helvetica,Arial,sans-serif;font-size:14px}
+[hidden]{display:none!important}
+img{max-width:100%}
+</style>
+<style>
+/* Layout: one reading column; full-bleed chapter bands; frames at column width. */
+:root{
+  --bg:#F6F8FC; --surface:#FFFFFF; --ink:#16243F; --text:#2B3447;
+  --muted:#6A7488; --accent:#C9492199; --accent-solid:#C94921;
+  --line:#DCE3ED; --tint:#EDF2F8; --code-bg:#F2F5FA; --code-line:#E2E8F1;
+  --cmt:#5C7A54; --key:#1F6FA8; --typ:#1A7A64; --num:#B4600F;
+  --font-head:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-body:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent-solid)}
+h2,h3,h4{font-family:var(--font-head);color:var(--ink);text-wrap:balance;
+  margin:0;font-weight:600;letter-spacing:-.01em}
+.eyebrow{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0}
+
+body::before{content:"";position:fixed;inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;
+  background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding-block:.7rem}
+.brand{font-family:var(--font-head);font-weight:600;color:var(--ink);
+  font-size:1rem;margin-right:auto}
+.brand span{color:var(--muted);font-weight:400;font-family:var(--font-body);
+  font-size:.82rem;display:block}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+.tabs button{font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  padding:.35rem .7rem;border-radius:999px;white-space:nowrap}
+.tabs button b{color:var(--accent-solid);margin-right:.25rem}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);
+  color:#fff}
+.tabs button[aria-selected="true"] b{color:#8FB6D8}
+.tabsep{width:1px;height:1.2rem;background:var(--line);margin:0 .35rem}
+.tabs button:focus-visible{outline:2px solid var(--accent-solid);outline-offset:2px}
+
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:3rem 2.4rem}
+.hero h1{font-family:var(--font-head);color:var(--ink);font-size:clamp(2rem,5vw,2.9rem);
+  line-height:1.1;margin:.5rem 0 0;font-weight:600;letter-spacing:-.02em;
+  text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent-solid)}
+.hero p.lede{font-size:1.06rem;max-width:62ch;margin:1rem 0 0;color:var(--text)}
+.credit{margin:1.6rem 0 0;padding:.9rem 1.1rem;background:var(--tint);
+  border-radius:10px;font-size:.92rem;max-width:62ch}
+.credit b{color:var(--ink)}
+
+.part-head{padding-block:2.2rem 0}
+.part-head h2{font-size:1.9rem;margin-top:.3rem}
+.part-head .src{color:var(--muted);font-size:.92rem;margin:.5rem 0 0}
+
+.chapter{display:flex;gap:1rem;align-items:flex-start;margin:2.6rem 0 1.4rem;
+  padding:1.1rem 1.2rem;background:var(--ink);border-radius:12px;color:#E8EDF5}
+.chapter h3{color:#fff;font-size:1.3rem;margin:.15rem 0 .35rem}
+.chapter .eyebrow{color:#8FB6D8}
+.chapter p{margin:0;font-size:.93rem;color:#C2CCDC}
+.chapter .num{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;
+  background:var(--accent-solid);color:#fff;display:grid;place-items:center;
+  font-family:var(--font-head);font-weight:600;font-size:1.05rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:1.4rem;margin:1rem 0;display:flex;flex-direction:column;gap:1rem}
+.card>h4{font-size:1.25rem}
+.card>h4+.sub{margin-top:-.75rem}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+
+.shots{display:grid;gap:.9rem}
+.shots.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.shot{margin:0;min-width:0}
+.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;
+  display:block;background:var(--tint)}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+.ts{font-family:var(--font-mono);font-size:.76rem;font-weight:600;
+  color:var(--accent-solid);text-decoration:none;margin-right:.5rem;
+  white-space:nowrap}
+.ts::before{content:"\25B6 ";font-size:.62rem}
+.ts:hover{text-decoration:underline}
+
+.code{background:var(--code-bg);border:1px solid var(--code-line);border-radius:8px;
+  padding:.9rem 1rem;overflow-x:auto;margin:0;font-family:var(--font-mono);
+  font-size:.8rem;line-height:1.65;color:var(--text);min-width:0}
+.code code{font:inherit;white-space:pre}
+
+.points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;
+  gap:.6rem}
+.points li{padding-left:1rem;position:relative;font-size:.95rem}
+.points li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;
+  border-radius:50%;background:var(--accent-solid)}
+.points b{color:var(--ink)}
+
+.note{background:var(--tint);border-radius:10px;padding:.85rem 1.05rem;
+  font-size:.92rem;margin:0}
+.note b{color:var(--accent-solid)}
+
+.tiles{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.tile{background:var(--tint);border-radius:10px;padding:.75rem .9rem;min-width:0}
+.tile .tl{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600}
+.tile strong{display:block;font-family:var(--font-head);font-size:1.5rem;
+  color:var(--ink);line-height:1.2;margin:.15rem 0;
+  font-variant-numeric:tabular-nums}
+.tile .ts2{display:block;font-size:.76rem;color:var(--muted)}
+
+.defs{margin:0;display:grid;gap:.75rem}
+.defs dt{font-weight:600;color:var(--ink);font-size:.95rem}
+.defs dd{margin:.15rem 0 0;color:var(--text);font-size:.93rem}
+
+.caveats{background:var(--surface);border-top:1px solid var(--line);margin-top:3rem}
+.caveats .wrap{padding-block:2.4rem 3rem}
+.caveats h2{font-size:1.5rem}
+.caveats .defs{margin-top:1.2rem}
+.foot{color:var(--muted);font-size:.82rem;padding-block:0 2.5rem;text-align:center}
+
+@media (max-width:560px){
+  .card{padding:1.1rem;border-radius:10px}
+  .chapter{flex-direction:column;gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="brand">PROS &amp; LemLib<span>Team study notes on six tutorials</span></div><div class="tabs" role="tablist"><button data-part="1" role="tab" aria-selected="false"><b>1</b> Getting started · 439B</button><button data-part="2" role="tab" aria-selected="false"><b>2</b> PID &amp; odometry · 439B</button><button data-part="3" role="tab" aria-selected="false"><b>3</b> Autonomous · 439B</button><span class="tabsep" aria-hidden="true"></span><button data-part="4" role="tab" aria-selected="false"><b>4</b> LemLib setup · 57249C</button><button data-part="5" role="tab" aria-selected="false"><b>5</b> All-in-one install · 439B</button><button data-part="6" role="tab" aria-selected="false"><b>6</b> World-class auton · 10B</button></div></div></div>
+<div class="hero"><div class="wrap"><p class="eyebrow">VEX V5 · Push Back</p><h1>Programming a V5 robot, <em>start to finish</em></h1><p class="lede">Six videos, from installing VS Code to an autonomous routine that scored at a signature event. The first three are one series, taken in order. The last three cover the same ground differently, and go further at the end. These are our team’s notes on all of them — the steps, the code, and the places where the video and the screen disagree.</p><p class="credit"><b>Where this comes from.</b> Every screenshot, port number and line of code here is taken from tutorials made by other teams: <b>Edward of team 439B</b> on <b>STEAM Labs</b> (parts 1–3 and 5), <b>Benny of team 57249C</b> on <b>BennyBuildsRobots</b> (part 4), and <b>Ethan of team 10B</b> on <b>Burnout Robotics</b> (part 6). This is a study aid, not a replacement — every frame links to the second of the video it came from.</p></div></div>
+<div class="wrap">
+<section id="part1" class="part" hidden>
+<header class="part-head"><p class="eyebrow">Part 1 of the 439B series</p><h2>Getting Started with PROS</h2><p class="src">Edward, team 439B · STEAM Labs — every frame below links into <a href="https://www.youtube.com/watch?v=LdUyBrVeLps" target="_blank" rel="noopener">the original video</a>.</p></header>
+<article class="card">
+<h4>What part 1 covers</h4>
+<p class="sub">Six chapters, 24 minutes.</p>
+<dl class="defs">
+<dt>1 · Install the tools — 0:00</dt><dd>VS Code, three extensions, the PROS toolchain</dd>
+<dt>2 · Create a project — 2:20</dt><dd>Conductor → Create Project, and project.pros</dd>
+<dt>3 · Upload to the brain — 4:30</dt><dd>USB in, Build &amp; Upload, program on a slot</dd>
+<dt>4 · Declare your devices — 5:40</dt><dd>Motor groups, a single motor, pneumatics, sensors</dd>
+<dt>5 · if and if / else — 11:40</dt><dd>The logic behind every controller button</dd>
+<dt>6 · Write the driver code — 16:25</dt><dd>Arcade drive, an intake button, a pneumatic toggle</dd>
+</dl>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">0:00 – 2:20</p><h3>Install the tools</h3><p>Nothing here is VEX-specific until the last extension.</p></div></div>
+<article class="card">
+<h4>VS Code, then three extensions</h4>
+<p class="sub">Install them in this order. The third one does the real work.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-02-clangd-extension.jpg" alt="Extensions are installed from the sidebar in VS Code" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=80s" target="_blank" rel="noopener">1:20</a>Extensions are installed from the sidebar in VS Code</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Visual Studio Code</b> free, Mac and Windows. Download it from the site and run the installer.</li>
+<li><b>clangd</b> C++ language support: completion, errors, go-to-definition.</li>
+<li><b>VEX Robotics</b> lets you see which devices are connected. Useful for troubleshooting.</li>
+<li><b>PROS</b> the one that builds and uploads your code.</li>
+</ul>
+<aside class="note"><b>Watch for</b> After the PROS extension installs, a prompt appears bottom-right. You must click it — “or else it won’t work.”</aside>
+</article>
+<article class="card">
+<h4>Let PROS pull down its CLI and toolchain</h4>
+<p class="sub">This is the step people skip, and it takes a while.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-03-pros-extension-toolchain.jpg" alt="Vexcom, PROS Toolchain and PROS CLI downloading" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=128s" target="_blank" rel="noopener">2:08</a>Vexcom, PROS Toolchain and PROS CLI downloading</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Three downloads</b> start on their own: Vexcom, PROS Toolchain, PROS CLI.</li>
+<li><b>The CLI is slow</b> leave it. Don’t cancel and don’t start a project yet.</li>
+<li><b>You are done</b> when the success message appears in the bottom-right corner.</li>
+</ul>
+<aside class="note"><b>In this video</b> PROS CLI 3.5.5, kernel 4.2.1. Yours will be newer — take the latest.</aside>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">2:20 – 4:30</p><h3>Create a project</h3><p>An empty folder first, then let Conductor fill it.</p></div></div>
+<article class="card">
+<h4>Make an empty folder, then use Conductor</h4>
+<p class="sub">PROS will not create the folder for you — it wants one that exists.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p1-04-create-project-folder.jpg" alt="A new, empty folder. Name it whatever you like" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=175s" target="_blank" rel="noopener">2:55</a>A new, empty folder. Name it whatever you like</figcaption></figure>
+<figure class="shot"><img src="frames/p1-05-pros-conductor-create.jpg" alt="PROS → Conductor → Create Project → Select Folder" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=192s" target="_blank" rel="noopener">3:12</a>PROS → Conductor → Create Project → Select Folder</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>1.</b> Make the folder anywhere — Documents is fine.</li>
+<li><b>2.</b> In VS Code, click the PROS icon in the left sidebar, open Conductor, click Create Project, and pick that folder.</li>
+<li><b>3.</b> Give the project a name, choose V5, and take the latest kernel (4.2.1 in the video). Wait for the bottom-right toast.</li>
+</ul>
+</article>
+<article class="card">
+<h4>project.pros decides how it looks on the brain</h4>
+<p class="sub">Open it from the Explorer. These four fields are all you need.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-07-project-pros-settings.jpg" alt="PROS Project Settings, opened from project.pros" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=248s" target="_blank" rel="noopener">4:08</a>PROS Project Settings, opened from project.pros</figcaption></figure>
+</div>
+<dl class="defs">
+<dt>Project Name</dt><dd>What the program is called on the brain screen. In the video: MainDrive.</dd>
+<dt>Project Description</dt><dd>Shown under the name when you select the program.</dd>
+<dt>Program Slot</dt><dd>Which slot it uploads into — 1 to 8. Keep one slot per program.</dd>
+<dt>Program Icon</dt><dd>Cosmetic, but makes slots tellable apart at a glance.</dd>
+</dl>
+<aside class="note"><b>Save it</b> A white dot on the tab means unsaved. Ctrl+S (Cmd+S on Mac) or the settings never reach the brain.</aside>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">4:30 – 5:40</p><h3>Upload to the brain</h3><p>One cable, one button. You will do this a hundred times.</p></div></div>
+<article class="card">
+<h4>Plug in, then Build &amp; Upload</h4>
+<p class="sub">Build turns your C++ into something the brain understands. Upload sends it.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p1-19-robot-demo-r1.jpg" alt="The PROS sidebar: Quick Actions, V5 Brain, Conductor" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=1112s" target="_blank" rel="noopener">18:32</a>The PROS sidebar: Quick Actions, V5 Brain, Conductor</figcaption></figure>
+<figure class="shot"><img src="frames/p1-08-usb-into-brain.jpg" alt="The uploaded program, sitting on its slot" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=300s" target="_blank" rel="noopener">5:00</a>The uploaded program, sitting on its slot</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>USB</b> into the port on the left of the brain, other end into your computer.</li>
+<li><b>Connected</b> shows bottom-right in VS Code. If it doesn’t, check the cable.</li>
+<li><b>Build &amp; Upload</b> is the one you want — it does both steps.</li>
+<li><b>Also in this menu</b> Set Team Number (439B here), Set Robot Name, Update VEXos, Brain Terminal.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">5:40 – 11:40</p><h3>Declare your devices</h3><p>Find the real ports first. Then write them down in code.</p></div></div>
+<article class="card">
+<h4>Find the ports on the brain, not in your head</h4>
+<p class="sub">Spin each motor from the brain screen and watch which side of the robot moves.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p1-11-devices-tab-find-ports.jpg" alt="Devices on the brain — every smart port that has something in it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=412s" target="_blank" rel="noopener">6:52</a>Devices on the brain — every smart port that has something in it</figcaption></figure>
+<figure class="shot"><img src="frames/p1-13-pneumatics-port-b.jpg" alt="3-Wire Ports — set B to Digital Out and listen for the click" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=522s" target="_blank" rel="noopener">8:42</a>3-Wire Ports — set B to Digital Out and listen for the click</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Smart ports</b> (1–21) carry motors and most sensors. Open Devices, pick a port, and use the arrows to run it forwards and back.</li>
+<li><b>3-wire ports</b> (A–H) are separate and are where pneumatics live. Switching one to Digital Out makes the solenoid click if it is wired right.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The port map used in this video</h4>
+<p class="sub">Yours will differ. Write your own down before you write any code.</p>
+<div class="tiles">
+<div class="tile"><span class="tl">Left drive</span><strong>3 4 5</strong><span class="ts2">motor group</span></div>
+<div class="tile"><span class="tl">Right drive</span><strong>8 9 10</strong><span class="ts2">motor group</span></div>
+<div class="tile"><span class="tl">Intake</span><strong>6</strong><span class="ts2">single motor, 5.5 W</span></div>
+<div class="tile"><span class="tl">Solenoid</span><strong>B</strong><span class="ts2">3-wire port</span></div>
+<div class="tile"><span class="tl">Rotation</span><strong>2</strong><span class="ts2">sensor</span></div>
+<div class="tile"><span class="tl">Inertial / IMU</span><strong>20</strong><span class="ts2">sensor</span></div>
+</div>
+<aside class="note"><b>Heads up</b> At 6:41 he says “left 3 4 5, right 8 9 10”, then at 9:44 says “right motors are 7 8 9”. The code on screen is the one to trust: the comments read //left 345 and //Right 89 10, and the finished line is rightMotors({8,9,10}). The 7 8 9 is a slip.</aside>
+</article>
+<article class="card">
+<h4>Motor groups, and a motor on its own</h4>
+<p class="sub">A group so the whole side moves together; a single motor for anything independent.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-06-name-v5-version.jpg" alt="The finished declarations, with the port map in comments above" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=212s" target="_blank" rel="noopener">3:32</a>The finished declarations, with the port map in comments above</figcaption></figure>
+</div>
+<pre class="code"><code>//Motorgroups
+//left 345
+//Right 89 10
+pros::MotorGroup leftMotors({3, 4, 5});
+pros::MotorGroup rightMotors({8, 9, 10});
+
+//Motors
+// port 6
+pros::Motor IntakeMotor(6);</code></pre>
+<ul class="points">
+<li><b>Curly brackets</b> make the list. One port needs no list — the intake is just pros::Motor IntakeMotor(6).</li>
+<li><b>Comment the ports</b> above each line. He does it every time, and it is the only documentation most teams ever have.</li>
+</ul>
+<aside class="note"><b>Not code</b> The editor shows {[0]=3,[1]=4,[2]=5} because VS Code prints array indices as grey inlay hints. What he typed is {3, 4, 5}.</aside>
+</article>
+<article class="card">
+<h4>Pneumatics and sensors</h4>
+<p class="sub">Pneumatics go through ADI, because 3-wire ports are not smart ports.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-15-sensors-rotation-imu.jpg" alt="The same block, further down: pneumatics then sensors" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=682s" target="_blank" rel="noopener">11:22</a>The same block, further down: pneumatics then sensors</figcaption></figure>
+</div>
+<pre class="code"><code>//Pneumatics
+// port b
+pros::adi::Pneumatics mySolenoid('B', false);
+
+//Sensors
+pros::Rotation myRotation(2);
+pros::IMU myImu(20);</code></pre>
+<ul class="points">
+<li><b>The second argument</b> is whether it starts extended. false, unless you want the piston out the moment the program runs.</li>
+<li><b>Other sensors</b> declare the same way: pros::Distance, pros::Optical, pros::Vision.</li>
+</ul>
+</article>
+<article class="card">
+<h4>When you get stuck, the docs have examples</h4>
+<p class="sub">Every class, every method, and a working snippet for most of them.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-14-pros-documentation.jpg" alt="Searching the PROS 4 docs for “motors”" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=562s" target="_blank" rel="noopener">9:22</a>Searching the PROS 4 docs for “motors”</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>pros.cs.purdue.edu/v5/pros-4/</b> is the site. Search it rather than browsing — type the class name.</li>
+<li><b>API Home</b> lists every method on Motor, MotorGroup, Rotation, IMU and ADI.</li>
+<li><b>Tutorials</b> covers the 3-wire ports and wireless upload.</li>
+</ul>
+<aside class="note"><b>Note</b> PROS is made by students at Purdue, through Purdue ACM SIGBots.</aside>
+</article>
+<div class="chapter"><span class="num">5</span><div><p class="eyebrow">11:40 – 16:25</p><h3>if and if / else</h3><p>Four minutes of logic that every controller button depends on.</p></div></div>
+<article class="card">
+<h4>An if on its own has one outcome</h4>
+<p class="sub">If the condition is true, something happens. If it isn’t, nothing happens.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-16-if-statement-diagram.jpg" alt="Drawn on paper, then redrawn on screen: input → test → one outcome" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=768s" target="_blank" rel="noopener">12:48</a>Drawn on paper, then redrawn on screen: input → test → one outcome</figcaption></figure>
+</div>
+<pre class="code"><code>if (input &gt; 10) {
+    // scenario 1
+}</code></pre>
+<ul class="points">
+<li><b>Input 13</b> is 13 more than 10? Yes, so scenario 1 runs.</li>
+<li><b>Input 5</b> is 5 more than 10? No, so nothing runs at all.</li>
+</ul>
+<aside class="note"><b>Why this matters</b> On a controller that is wrong. The motor would start when you press the button and never stop, because “not pressed” does nothing.</aside>
+</article>
+<article class="card">
+<h4>if / else gives you both outcomes</h4>
+<p class="sub">One branch when the condition holds, another when it doesn’t.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-17-if-else-scenario-two.jpg" alt="Input 5: the test fails, so else runs scenario 2" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=840s" target="_blank" rel="noopener">14:00</a>Input 5: the test fails, so else runs scenario 2</figcaption></figure>
+</div>
+<pre class="code"><code>if (input == true) {
+    // spin the motor
+} else {
+    // stop the motor
+}</code></pre>
+<ul class="points">
+<li><b>For numbers</b> &gt; , &lt; , == , != are the operators you get in C++.</li>
+<li><b>For a button</b> there are only two states, so == is the only one you need.</li>
+<li><b>Pressed = true</b> released = false. That is the whole idea.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">6</span><div><p class="eyebrow">16:25 – 23:47</p><h3>Write the driver code</h3><p>Arcade drive, a button, and a toggle. Then test it on the robot.</p></div></div>
+<article class="card">
+<h4>Arcade drive: the template already wrote it</h4>
+<p class="sub">A new PROS project ships with this. You only swap in your own motor groups.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-20-toggle-nested-if.jpg" alt="opcontrol, with the template’s left_mg / right_mg commented out" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=1342s" target="_blank" rel="noopener">22:22</a>opcontrol, with the template’s left_mg / right_mg commented out</figcaption></figure>
+</div>
+<pre class="code"><code>// Arcade control scheme
+int dir  = master.get_analog(ANALOG_LEFT_Y);
+int turn = master.get_analog(ANALOG_RIGHT_X);
+
+leftMotors.move(dir - turn);
+rightMotors.move(dir + turn);</code></pre>
+<ul class="points">
+<li><b>Left stick</b> is forward and back. Right stick is turn.</li>
+<li><b>Subtract on the left, add on the right</b> that is what makes it turn instead of going straight.</li>
+<li><b>pros::delay(20)</b> at the end of the loop. Leave it there.</li>
+</ul>
+</article>
+<article class="card">
+<h4>A button that runs the intake</h4>
+<p class="sub">The if / else from chapter 5, with a real motor on the end of it.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-18-if-in-opcontrol.jpg" alt="Opening the if inside opcontrol, under the arcade drive" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=1032s" target="_blank" rel="noopener">17:12</a>Opening the if inside opcontrol, under the arcade drive</figcaption></figure>
+</div>
+<pre class="code"><code>if (master.get_digital(DIGITAL_R1)) {
+    IntakeMotor.move(127);
+} else {
+    IntakeMotor.move(0);
+}</code></pre>
+<div class="tiles">
+<div class="tile"><span class="tl">Full reverse</span><strong>−127</strong><span class="ts2">move()</span></div>
+<div class="tile"><span class="tl">Stop</span><strong>0</strong><span class="ts2">move()</span></div>
+<div class="tile"><span class="tl">Full forward</span><strong>127</strong><span class="ts2">move()</span></div>
+</div>
+<aside class="note"><b>The scale</b> PROS motor commands run −127 to 127, not 0 to 100 and not volts. 64 is about half. Any button works — R1 is just his choice.</aside>
+</article>
+<article class="card">
+<h4>A toggle: one press flips it, the next flips it back</h4>
+<p class="sub">A boolean remembers the state, and a nested if decides which way to go.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p1-21-flag-toggle-demo.jpg" alt="Running the program and toggling the flag with R2" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=LdUyBrVeLps&t=1406s" target="_blank" rel="noopener">23:26</a>Running the program and toggling the flag with R2</figcaption></figure>
+</div>
+<pre class="code"><code>bool flagState = false;   // before the while loop
+
+if (master.get_digital_new_press(DIGITAL_R2)) {
+    if (flagState == false) {
+        mySolenoid.extend();
+        flagState = true;
+    } else {
+        mySolenoid.retract();
+        flagState = false;
+    }
+}</code></pre>
+<ul class="points">
+<li><b>get_digital_new_press</b> fires once per press. get_digital would fire every 20 ms and the piston would chatter.</li>
+<li><b>The nested if</b> is an if inside an if: the outer one asks “was it pressed?”, the inner one asks “which way?”</li>
+</ul>
+<aside class="note"><b>Team note</b> Declare flagState outside the while loop. Inside, it resets to false every cycle and the toggle never works. This one is ours — the video never shows where it is declared.</aside>
+</article>
+</section>
+<section id="part2" class="part" hidden>
+<header class="part-head"><p class="eyebrow">Part 2 of the 439B series</p><h2>PID and Odometry</h2><p class="src">Edward, team 439B · STEAM Labs — every frame below links into <a href="https://www.youtube.com/watch?v=NXcamaqI6t4" target="_blank" rel="noopener">the original video</a>.</p></header>
+<article class="card">
+<h4>What part 2 covers</h4>
+<p class="sub">Six chapters, 17 minutes.</p>
+<dl class="defs">
+<dt>1 · Install LemLib — 0:00</dt><dd>Two commands in the PROS terminal, then one include</dd>
+<dt>2 · Configure the template — 1:51</dt><dd>Ports, wheels, track width, odometry — the long part</dd>
+<dt>3 · How PID works — 7:41</dt><dd>What P, I and D each do, drawn on paper</dd>
+<dt>4 · Set up to tune — 9:31</dt><dd>Two tape lines 10″ apart, and wireless upload</dd>
+<dt>5 · Tune the linear controller — 10:47</dt><dd>Raise kP until it oscillates, then raise kD</dd>
+<dt>6 · Tune the angular controller — 15:03</dt><dd>The same loop again, on a 180° turn</dd>
+</dl>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">0:00 – 1:51</p><h3>Install LemLib</h3><p>Two commands and one include. Per project, not per computer.</p></div></div>
+<article class="card">
+<h4>Two commands, then one include</h4>
+<p class="sub">LemLib installs into the project, so you repeat this for every new project.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p2-01-pros-integrated-terminal.jpg" alt="PROS → Integrated Terminal is where the commands go" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=62s" target="_blank" rel="noopener">1:02</a>PROS → Integrated Terminal is where the commands go</figcaption></figure>
+<figure class="shot"><img src="frames/p2-02-lemlib-install-commands.jpg" alt="The commands, copied from LemLib’s own install page" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=85s" target="_blank" rel="noopener">1:25</a>The commands, copied from LemLib’s own install page</figcaption></figure>
+</div>
+<pre class="code"><code>pros c add-depot LemLib \
+  https://raw.githubusercontent.com/LemLib/LemLib/depot/stable.json
+pros c apply LemLib
+
+#include "lemlib/api.hpp"   // top of main.cpp</code></pre>
+<ul class="points">
+<li><b>add-depot</b> tells PROS where to find LemLib.</li>
+<li><b>apply</b> installs it into this project.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">1:51 – 7:41</p><h3>Configure the template</h3><p>LemLib ships a working example. Every number in it is someone else’s robot.</p></div></div>
+<article class="card">
+<h4>Test each motor’s direction, then write it down</h4>
+<p class="sub">A minus sign reverses that motor. You find out which ones by spinning them.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-05-motor-direction-test.jpg" alt="Running motor 3 from the brain and watching which way the wheel turns" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=180s" target="_blank" rel="noopener">3:00</a>Running motor 3 from the brain and watching which way the wheel turns</figcaption></figure>
+</div>
+<pre class="code"><code>pros::MotorGroup leftMotors({8, -9, -10},
+                            pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({-3, 4, 5},
+                             pros::MotorGearset::blue);
+
+pros::Imu imu(20);</code></pre>
+<ul class="points">
+<li><b>blue</b> is the 600 rpm cartridge. Green is 200, red is 100.</li>
+<li><b>Spin each port</b> from the brain’s Devices screen. If the wheel turns the wrong way, put a minus in front of that port.</li>
+</ul>
+<aside class="note"><b>Careful</b> Part 1 had left = 3, 4, 5 and right = 8, 9, 10. Part 2 has them the other way round. Don’t copy either — test your own robot.</aside>
+</article>
+<article class="card">
+<h4>Tracking wheels: encoder, diameter, offset</h4>
+<p class="sub">Comment out what you don’t have. This robot has a vertical wheel and no horizontal one.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-08-encoder-comment-out.jpg" alt="The tracking wheel and its rotation sensor on the robot" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=255s" target="_blank" rel="noopener">4:15</a>The tracking wheel and its rotation sensor on the robot</figcaption></figure>
+</div>
+<pre class="code"><code>// no horizontal wheel, so these stay commented out
+// pros::Rotation horizontalEnc(20);
+// lemlib::TrackingWheel horizontal(...);
+
+pros::Rotation verticalEnc(2);
+lemlib::TrackingWheel vertical(&amp;verticalEnc,
+        lemlib::Omniwheel::NEW_2, 0);</code></pre>
+<ul class="points">
+<li><b>NEW_2</b> is a 2″ omni. There is NEW_275, NEW_325 and NEW_4 for the others.</li>
+<li><b>The last argument</b> is the offset in inches from the tracking centre — 0 here, because the wheel sits in the middle.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Tracking centre, and how to measure track width</h4>
+<p class="sub">Both are physical measurements. Get them wrong and odometry drifts.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p2-10-tracking-center-camera.jpg" alt="The tracking centre: the robot’s centre of rotation" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=320s" target="_blank" rel="noopener">5:20</a>The tracking centre: the robot’s centre of rotation</figcaption></figure>
+<figure class="shot"><img src="frames/p2-12-track-width-measure.jpg" alt="Track width is measured between the middles of the two drive wheels" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=390s" target="_blank" rel="noopener">6:30</a>Track width is measured between the middles of the two drive wheels</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Tracking centre</b> for a vertical wheel sits halfway between the left and right drive wheels. On a 10.5″ base that is 5.25″ in.</li>
+<li><b>Offset = 0</b> when the tracking wheel is on that line. If it sits to one side, the offset is how far, and it can be negative.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The drivetrain block</h4>
+<p class="sub">Six values. Five describe your robot; the sixth has a slide of its own.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-14-horizontal-drift.jpg" alt="The whole drivetrain block, as the template ships it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=432s" target="_blank" rel="noopener">7:12</a>The whole drivetrain block, as the template ships it</figcaption></figure>
+</div>
+<pre class="code"><code>lemlib::Drivetrain drivetrain(
+    &amp;leftMotors,
+    &amp;rightMotors,
+    10.5,                        // track width
+    lemlib::Omniwheel::NEW_275,  // drive wheel
+    600,                         // drivetrain rpm
+    2                            // horizontalDrift
+);</code></pre>
+<ul class="points">
+<li><b>Track width</b> 10.5″ on this robot. Measured, not guessed.</li>
+<li><b>Drive wheels</b> are 2.75″ omnis — note these differ from the 2″ tracking wheel.</li>
+<li><b>600 rpm</b> matches the blue cartridges. 360 and 450 are the other common geared values.</li>
+</ul>
+</article>
+<article class="card">
+<h4>horizontalDrift — the video says this backwards</h4>
+<p class="sub">The one number on these pages that does not match the narration.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-14-horizontal-drift.jpg" alt="The template’s own comment, before he changes it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=432s" target="_blank" rel="noopener">7:12</a>The template’s own comment, before he changes it</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">Omni wheels</span><strong>2</strong><span class="ts2">horizontalDrift</span></div>
+<div class="tile"><span class="tl">Traction wheels</span><strong>8</strong><span class="ts2">horizontalDrift</span></div>
+</div>
+<ul class="points">
+<li><b>LemLib’s source says</b> “Recommended value of 2 if not using traction wheels, 8 if using traction wheels” — the Drivetrain constructor in chassis.hpp, stable branch.</li>
+<li><b>The video says</b> “if you have omni wheels, I put it at eight; traction wheels, I put at two” — then sets 8 on a robot it has already said runs 2.75″ omnis.</li>
+<li><b>Two other LemLib videos</b> in the same archive give the rule the right way round. Parts 1 and 3 of this series never mention it.</li>
+</ul>
+<aside class="note"><b>Not a switch</b> 2 and 8 are suggested starting points. The per-move override (MoveToPoseParams) recommends 2–15, and 0 means “use the chassis value”.</aside>
+</article>
+<article class="card">
+<h4>Odometry sensors: nullptr for what you don’t have</h4>
+<p class="sub">Five slots. Fill the ones your robot has and null the rest.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-15-odom-sensors-nullptr.jpg" alt="The sensors struct, just before the horizontal slot is nulled" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=456s" target="_blank" rel="noopener">7:36</a>The sensors struct, just before the horizontal slot is nulled</figcaption></figure>
+</div>
+<pre class="code"><code>lemlib::OdomSensors sensors(
+    &amp;vertical,  // vertical tracking wheel
+    nullptr,    // second vertical — none
+    nullptr,    // horizontal — none
+    nullptr,    // second horizontal — none
+    &amp;imu        // inertial sensor
+);</code></pre>
+<ul class="points">
+<li><b>No horizontal wheel</b> means nullptr in slot three, to match the commented-out declaration earlier in the file.</li>
+<li><b>The IMU stays</b> it is what gives you heading, and it is the one sensor this setup cannot do without.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The template’s comments go stale as soon as you edit</h4>
+<p class="sub">Every line below is from one screenshot. The comments describe a robot that no longer exists.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-14-horizontal-drift.jpg" alt="One frame, five comments that no longer match the code beside them" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=432s" target="_blank" rel="noopener">7:12</a>One frame, five comments that no longer match the code beside them</figcaption></figure>
+</div>
+<dl class="defs">
+<dt>// Inertial Sensor on port 10</dt><dd>imu(20)</dd>
+<dt>// … port 11, reversed</dt><dd>verticalEnc(2)</dd>
+<dt>// 2.75″ diameter, 2.5″ offset</dt><dd>NEW_2, 0</dd>
+<dt>// using new 4″ omnis</dt><dd>NEW_275</dd>
+<dt>// drivetrain rpm is 360</dt><dd>rpm: 600</dd>
+</dl>
+<aside class="note"><b>Do this</b> When you change a value, change the comment on the same line. The next person on your team reads the comment, not the code.</aside>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">7:41 – 9:31</p><h3>How PID works</h3><p>Two minutes on paper, before any tuning.</p></div></div>
+<article class="card">
+<h4>P, I and D</h4>
+<p class="sub">Three terms. You tune two of them in this video and leave the third at zero.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p2-16-pid-explained.jpg" alt="Written out on paper before any code" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=492s" target="_blank" rel="noopener">8:12</a>Written out on paper before any code</figcaption></figure>
+<figure class="shot"><img src="frames/p2-17-integral-stops-at-b.jpg" alt="Driving A to B, and what each term changes about the trip" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=530s" target="_blank" rel="noopener">8:50</a>Driving A to B, and what each term changes about the trip</figcaption></figure>
+</div>
+<dl class="defs">
+<dt>P — proportional</dt><dd>How hard it pushes, in proportion to how far it still has to go. Too high and it overshoots and oscillates.</dd>
+<dt>I — integral</dt><dd>Adds up the error left over, so the robot settles exactly on the target instead of stopping just short.</dd>
+<dt>D — derivative</dt><dd>Looks at how fast the error is shrinking and brakes early, which is what stops the overshoot.</dd>
+</dl>
+</article>
+<article class="card">
+<h4>Why you cannot stop at P alone</h4>
+<p class="sub">With only P, the robot overshoots, comes back, overshoots again, and never settles.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-18-derivative-oscillation.jpg" alt="P and D together: D is what makes it slow down near the target" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=568s" target="_blank" rel="noopener">9:28</a>P and D together: D is what makes it slow down near the target</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>P on its own</b> is still pushing hard when the robot arrives, so it sails past, then pushes back, and oscillates.</li>
+<li><b>D damps it</b> by reacting to how fast the gap is closing, not just how big it is.</li>
+<li><b>I is for the last fraction</b> of an inch — useful once P and D are settled, which is why it stays at zero for now.</li>
+</ul>
+<aside class="note"><b>The method</b> Raise kP until it oscillates. Raise kD until it stops. Repeat until kD can no longer stop it, then back kP off.</aside>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">9:31 – 10:47</p><h3>Set up to tune</h3><p>Tape, and a wireless upload. Both save a lot of time.</p></div></div>
+<article class="card">
+<h4>Two tape lines, ten inches apart</h4>
+<p class="sub">You cannot judge overshoot by eye. Give yourself something to measure against.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p2-19-tape-lines-10in.jpg" alt="Laying the two lines before any tuning starts" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=602s" target="_blank" rel="noopener">10:02</a>Laying the two lines before any tuning starts</figcaption></figure>
+<figure class="shot"><img src="frames/p2-20-controller-wireless.jpg" alt="The robot parked on the first line, ready to run" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=642s" target="_blank" rel="noopener">10:42</a>The robot parked on the first line, ready to run</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Ten inches</b> because that is the distance the test routine drives. Any distance works as long as the code matches the tape.</li>
+<li><b>Upload wirelessly</b> pair the controller to the robot, then plug the controller into the computer. You will upload dozens of times.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">5</span><div><p class="eyebrow">10:47 – 15:03</p><h3>Tune the linear controller</h3><p>Driving ten inches forward, over and over, until it stops bouncing.</p></div></div>
+<article class="card">
+<h4>Zero everything except kP and kD</h4>
+<p class="sub">The extra settings all mask what you are trying to see.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-21-constants-zeroed.jpg" alt="Two controllers, tuned one at a time" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=668s" target="_blank" rel="noopener">11:08</a>Two controllers, tuned one at a time</figcaption></figure>
+</div>
+<pre class="code"><code>lemlib::ControllerSettings linearController(
+    10,  // kP   &lt;- tune this
+     0,  // kI
+     3,  // kD   &lt;- and this
+     0,  // windup range
+     0,  // small error
+     0,  // small error timeout
+     0,  // large error
+     0,  // large error timeout
+     0   // slew
+);</code></pre>
+<ul class="points">
+<li><b>Two controllers</b> linear for driving, angular for turning. Tune them separately, linear first.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The test routine</h4>
+<p class="sub">Reset the pose, drive ten inches, and give it a timeout long enough never to fire.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p2-29-movetopoint-test.jpg" alt="The whole autonomous routine while tuning the linear controller" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=737s" target="_blank" rel="noopener">12:17</a>The whole autonomous routine while tuning the linear controller</figcaption></figure>
+</div>
+<pre class="code"><code>void autonomous() {
+    chassis.setPose(0, 0, 0);
+
+    chassis.moveToPoint(0, 10, 999999);
+}</code></pre>
+<ul class="points">
+<li><b>setPose(0, 0, 0)</b> zeroes x, y and heading so every run starts from the same place.</li>
+<li><b>moveToPoint(0, 10, …)</b> drives to y = 10, which is the second tape line.</li>
+<li><b>999999</b> is the timeout in milliseconds — long enough that the move never gives up early and hides an oscillation.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Raise kP until it oscillates, then raise kD</h4>
+<p class="sub">About twenty upload-and-watch cycles. These are the numbers this robot landed on.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p2-28-linear-oscillating.jpg" alt="Still oscillating however high kD goes — so kP comes back down" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=866s" target="_blank" rel="noopener">14:26</a>Still oscillating however high kD goes — so kP comes back down</figcaption></figure>
+<figure class="shot"><img src="frames/p2-27-linear-final-values.jpg" alt="Settled: no oscillation, stopping on the line" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=897s" target="_blank" rel="noopener">14:57</a>Settled: no oscillation, stopping on the line</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">20 / 10</span><strong>osc</strong><span class="ts2">kP / kD</span></div>
+<div class="tile"><span class="tl">20 / 18</span><strong>osc</strong><span class="ts2">kP / kD</span></div>
+<div class="tile"><span class="tl">20 / 38</span><strong>osc</strong><span class="ts2">kP / kD</span></div>
+<div class="tile"><span class="tl">15 / 30</span><strong>slight</strong><span class="ts2">kP / kD</span></div>
+<div class="tile"><span class="tl">13 / 35</span><strong>slight</strong><span class="ts2">kP / kD</span></div>
+<div class="tile"><span class="tl">12.5 / 36</span><strong>settled</strong><span class="ts2">kP / kD</span></div>
+</div>
+<aside class="note"><b>Final, linear</b> kP 12.5, kD 36. Read off the video’s own on-screen overlay — 13 oscillated, 12.5 did not.</aside>
+</article>
+<div class="chapter"><span class="num">6</span><div><p class="eyebrow">15:03 – 16:55</p><h3>Tune the angular controller</h3><p>Same loop, but turning 180° on the spot.</p></div></div>
+<article class="card">
+<h4>Turn 180°, and run the loop again</h4>
+<p class="sub">Swap one line in autonomous. Everything else about the method is identical.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p2-25-turn-to-heading.jpg" alt="moveToPoint swapped for turnToHeading" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=922s" target="_blank" rel="noopener">15:22</a>moveToPoint swapped for turnToHeading</figcaption></figure>
+<figure class="shot"><img src="frames/p2-26-angular-final-values.jpg" alt="Settled on the angular controller" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=NXcamaqI6t4&t=958s" target="_blank" rel="noopener">15:58</a>Settled on the angular controller</figcaption></figure>
+</div>
+<pre class="code"><code>void autonomous() {
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(180, 999999);
+}</code></pre>
+<aside class="note"><b>Final, angular</b> kP 2.5, kD 13. Much smaller numbers than the linear controller — that is normal, because the units are degrees, not inches.</aside>
+</article>
+</section>
+<section id="part3" class="part" hidden>
+<header class="part-head"><p class="eyebrow">Part 3 of the 439B series</p><h2>Autonomous Programming</h2><p class="src">Edward, team 439B · STEAM Labs — every frame below links into <a href="https://www.youtube.com/watch?v=K_jgDWgIbrM" target="_blank" rel="noopener">the original video</a>.</p></header>
+<article class="card">
+<h4>What part 3 covers</h4>
+<p class="sub">Seven sections, 26 minutes. The last two are sensors, and stand on their own.</p>
+<dl class="defs">
+<dt>1 · The competition template — 0:00</dt><dd>Which function runs when, and where auton goes</dd>
+<dt>2 · Program by coordinates — 1:54</dt><dd>Push the robot by hand and read X, Y, theta</dd>
+<dt>3 · Linear moves — 2:28</dt><dd>moveToPoint, timeouts, maxSpeed, chaining</dd>
+<dt>4 · Turning — 7:51</dt><dd>turnToHeading, and swingToHeading for tight corners</dd>
+<dt>5 · Running a mechanism — 11:13</dt><dd>The intake mid-routine, and driving backwards</dd>
+<dt>6 · Building the routine — 13:02</dt><dd>Everything chained into one working auton</dd>
+<dt>7 · Sensors — 18:19</dt><dd>Optical by hue, distance by threshold</dd>
+</dl>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">0:00 – 1:54</p><h3>The competition template</h3><p>Five functions. You will only ever touch two of them.</p></div></div>
+<article class="card">
+<h4>Which function runs when</h4>
+<p class="sub">The template has five. Autonomous and opcontrol are the two that matter.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-01-competition-template.jpg" alt="initialize — the screen task that prints the robot’s pose" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=60s" target="_blank" rel="noopener">1:00</a>initialize — the screen task that prints the robot’s pose</figcaption></figure>
+</div>
+<dl class="defs">
+<dt>initialize()</dt><dd>Runs once when you hit Run. The template starts a task here that prints the pose to the brain screen — keep it.</dd>
+<dt>disabled()</dt><dd>Runs when field control disables the robot. Normally empty.</dd>
+<dt>competition_initialize()</dt><dd>Runs after field control connects. Also normally empty — put setup in initialize instead.</dd>
+<dt>autonomous()</dt><dd>The 15 seconds at the start of a match, and the whole of skills. This is where everything in this part goes.</dd>
+<dt>opcontrol()</dt><dd>Driver control. Where the sensor code at the end goes.</dd>
+</dl>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">1:54 – 2:28</p><h3>Program by coordinates</h3><p>You do not guess the numbers. You push the robot there and read them.</p></div></div>
+<article class="card">
+<h4>Push the robot by hand, then read the screen</h4>
+<p class="sub">This is the whole method. Everything after it is typing the numbers in.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p3-04-obstacle-course.jpg" alt="X, Y and theta on the brain, updating as the robot moves" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=152s" target="_blank" rel="noopener">2:32</a>X, Y and theta on the brain, updating as the robot moves</figcaption></figure>
+<figure class="shot"><img src="frames/p3-08-read-xy-coords.jpg" alt="Pushed to the next point: X = 17.25, Y = 29.5" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=282s" target="_blank" rel="noopener">4:42</a>Pushed to the next point: X = 17.25, Y = 29.5</figcaption></figure>
+</div>
+<pre class="code"><code>// the template already does this, in initialize()
+pros::lcd::print(0, "X: %f", chassis.getPose().x);
+pros::lcd::print(1, "Y: %f", chassis.getPose().y);
+pros::lcd::print(2, "Theta: %f", chassis.getPose().theta);</code></pre>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">2:28 – 7:51</p><h3>Linear moves</h3><p>One command, three required arguments, and two that make it work properly.</p></div></div>
+<article class="card">
+<h4>moveToPoint: x, y, timeout</h4>
+<p class="sub">The timeout is how long it may take, not how long it will take.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-06-movetopoint-code.jpg" alt="The signature, as VS Code shows it while you type" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=212s" target="_blank" rel="noopener">3:32</a>The signature, as VS Code shows it while you type</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.moveToPoint(float x, float y, int timeout);
+
+// drive 29.5″ forward, allow 1.5 s
+chassis.moveToPoint(0, 29.5, 1500);</code></pre>
+<ul class="points">
+<li><b>x and y</b> are the coordinates you just read off the brain, in inches.</li>
+<li><b>timeout</b> is in milliseconds. The move gives up when it expires, so set it a little longer than the move should need.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Slow it down to get there accurately</h4>
+<p class="sub">All-omni drives slide. Half speed costs a fraction of a second and fixes it.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-12-chaining-async-false.jpg" alt="A fourth argument: a params list with maxSpeed in it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=402s" target="_blank" rel="noopener">6:42</a>A fourth argument: a params list with maxSpeed in it</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.moveToPoint(17.25, 29.5, 1500,
+                    {.maxSpeed = 64});</code></pre>
+<ul class="points">
+<li><b>64 out of 127</b> is about half speed, the same scale as the motor commands in part 1.</li>
+<li><b>The braces</b> are a C++ designated initialiser. You only name the fields you want to change.</li>
+<li><b>Why it matters</b> the first run at full speed drifted off course, and this was the whole fix.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Chaining moves: async false, and a delay to watch</h4>
+<p class="sub">Without the false, the next command starts before this one has finished.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-16-swingtoheading-code.jpg" alt="The chained pair, kept as a comment while he moves on to turning" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=600s" target="_blank" rel="noopener">10:00</a>The chained pair, kept as a comment while he moves on to turning</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.moveToPoint(0, 29.5, 1500,
+                    {.maxSpeed = 64}, false);
+pros::delay(2000);
+chassis.moveToPoint(13.5, 61.5, 1500,
+                    {.maxSpeed = 64});</code></pre>
+<ul class="points">
+<li><b>The fifth argument</b> is async. false means wait for this move to finish before running the next line.</li>
+<li><b>The delay</b> is only so you can see the two moves separately while testing. Take it out of the real routine.</li>
+</ul>
+<aside class="note"><b>Re-measure</b> Coordinates are absolute from the start pose, so the second point changes once the first move is real. He re-reads it: 13.5, 61.5.</aside>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">7:51 – 11:13</p><h3>Turning</h3><p>Two commands. The second one is why you can get out of a corner.</p></div></div>
+<article class="card">
+<h4>turnToHeading turns on the spot</h4>
+<p class="sub">An absolute heading in degrees, not a relative turn.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-15-turn-90-test.jpg" alt="Turning 90° to face the ball" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=552s" target="_blank" rel="noopener">9:12</a>Turning 90° to face the ball</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.turnToHeading(90, 750);</code></pre>
+<ul class="points">
+<li><b>90, not +90</b> it is the heading you want to end up facing, measured from where setPose put you.</li>
+<li><b>Negative works</b> too: − 90 is a valid heading.</li>
+<li><b>750 ms</b> is plenty for a quarter turn. Turns are quick; give them short timeouts.</li>
+</ul>
+</article>
+<article class="card">
+<h4>swingToHeading locks one side of the drive</h4>
+<p class="sub">The robot pivots around one side instead of spinning about its centre.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-17-swing-vs-turn.jpg" alt="Compared side by side with turnToHeading in the video" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=645s" target="_blank" rel="noopener">10:45</a>Compared side by side with turnToHeading in the video</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.swingToHeading(
+    45,                        // heading
+    lemlib::DriveSide::RIGHT,  // side held still
+    750);                      // timeout</code></pre>
+<ul class="points">
+<li><b>lockedSide</b> is the side that does NOT move. RIGHT means the left side drives and the right stays put.</li>
+<li><b>Use it in corners</b> and against boundary lines — his example is keeping the wheels off the autonomous line in High Stakes.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">5</span><div><p class="eyebrow">11:13 – 13:02</p><h3>Running a mechanism</h3><p>The intake is just a motor. Autonomous can drive it like any other line of code.</p></div></div>
+<article class="card">
+<h4>Intake mid-routine, and driving backwards</h4>
+<p class="sub">Start the motor, drive into the ball, pause, then reverse out.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-18-intake-auton.jpg" alt="Approaching the ball with the intake already running" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=692s" target="_blank" rel="noopener">11:32</a>Approaching the ball with the intake already running</figcaption></figure>
+</div>
+<pre class="code"><code>intakeMotor.move(127);              // start intaking
+chassis.moveToPoint(8, 31.5, 750,
+                    {.maxSpeed = 64}, false);
+pros::delay(1000);                  // let it swallow
+chassis.moveToPoint(0, 31.5, 750,
+                    {.forwards = false,
+                     .maxSpeed = 64}, false);</code></pre>
+<aside class="note"><b>forwards = false</b> Without it the robot turns 180° and drives to the point nose-first. With it, it reverses there and keeps facing the way it was.</aside>
+</article>
+<div class="chapter"><span class="num">6</span><div><p class="eyebrow">13:02 – 18:19</p><h3>Building the routine</h3><p>Add one move, upload, watch, fix the timeout. Repeat until it ends where it should.</p></div></div>
+<article class="card">
+<h4>A full spin takes two turns, not one</h4>
+<p class="sub">Headings are absolute and LemLib takes the short way round, so 360 needs splitting.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-22-spin360-code.jpg" alt="First attempt: 225 then 405, both plain turns" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=942s" target="_blank" rel="noopener">15:42</a>First attempt: 225 then 405, both plain turns</figcaption></figure>
+</div>
+<pre class="code"><code>// facing 35°. Spin a full turn:
+chassis.turnToHeading(225, 500,     // 35 + 180
+                      {.maxSpeed = 64});
+chassis.turnToHeading(405, 500,     // 225 + 180
+    {.direction = lemlib::AngularDirection
+                      ::CCW_COUNTERCLOCKWISE,
+     .maxSpeed = 64});</code></pre>
+<aside class="note"><b>Watch this</b> The narration stops at “225 then 405”. The finished code adds .direction on the second turn — without it LemLib takes the short way and the robot never completes the spin.</aside>
+</article>
+<article class="card">
+<h4>The finished routine</h4>
+<p class="sub">Read off the screen at 17:38. Every move carries maxSpeed; the blocking ones carry async false.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-32-final-routine.jpg" alt="The whole of autonomous(), near the end of the build" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1058s" target="_blank" rel="noopener">17:38</a>The whole of autonomous(), near the end of the build</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.turnToHeading(35, 750,  {.maxSpeed=64});
+chassis.moveToPoint(10, 50, 1500, {.maxSpeed=64});
+
+chassis.turnToHeading(225, 500, {.maxSpeed=64});
+chassis.turnToHeading(405, 500, {.direction=/*CCW*/,
+                                 .maxSpeed=64});
+
+chassis.moveToPoint(20.5, 53.5, 100, {.maxSpeed=64});
+chassis.swingToHeading(455, lemlib::DriveSide::RIGHT,
+                       500, {.maxSpeed=64});
+
+chassis.moveToPoint(22.5, 53.5, 750,
+                    {.maxSpeed=64}, false);
+intakeMotor.move(-127);   // outtake into the tray
+pros::delay(500);
+intakeMotor.move(0);</code></pre>
+<aside class="note"><b>Spotted on screen</b> That 100 ms timeout on the 20.5, 53.5 move is almost certainly a slip — he says “one second”. It would cut the move short.</aside>
+</article>
+<article class="card">
+<h4>What it looks like when it runs</h4>
+<p class="sub">Built one move at a time, uploading after each, fixing timeouts that came up short.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p3-13-rotational-plan.jpg" alt="The course, planned on paper and marked on the tiles" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=492s" target="_blank" rel="noopener">8:12</a>The course, planned on paper and marked on the tiles</figcaption></figure>
+<figure class="shot"><img src="frames/p3-24-full-run.jpg" alt="The finished routine running end to end" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1085s" target="_blank" rel="noopener">18:05</a>The finished routine running end to end</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>The method</b> is the same every time: add one command, build and upload, watch, change the timeout or the coordinate, upload again.</li>
+<li><b>Keep working code</b> he comments out each tested section and labels it, so a change that breaks things is easy to back out.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">7</span><div><p class="eyebrow">18:19 – 25:44</p><h3>Sensors</h3><p>Optical by hue, distance by threshold. Both are just if statements.</p></div></div>
+<article class="card">
+<h4>Optical: measure your hue ranges first</h4>
+<p class="sub">Hue is a number. Put each ball in front of the sensor and write down what you see.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p3-26-hue-blue-209.jpg" alt="Blue ball: hue 209" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1232s" target="_blank" rel="noopener">20:32</a>Blue ball: hue 209</figcaption></figure>
+<figure class="shot"><img src="frames/p3-27-hue-red-021.jpg" alt="Red ball: hue 021" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1300s" target="_blank" rel="noopener">21:40</a>Red ball: hue 021</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">Blue</span><strong>190 – 220</strong><span class="ts2">hue</span></div>
+<div class="tile"><span class="tl">Red</span><strong>5 – 30</strong><span class="ts2">hue</span></div>
+</div>
+<ul class="points">
+<li><b>Turn the light on</b> to maximum on the brain first, then rock the ball around to find the lowest and highest hue it gives.</li>
+<li><b>Your numbers will differ</b> with lighting and with the sensor’s distance from the ball. Measure, don’t copy.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Optical: if / else if / else</h4>
+<p class="sub">Three outcomes — eject and flag, eject only, or keep intaking.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p3-34-optical-if-else-code.jpg" alt="The finished block, in opcontrol’s while loop" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1345s" target="_blank" rel="noopener">22:25</a>The finished block, in opcontrol’s while loop</figcaption></figure>
+</div>
+<pre class="code"><code>pros::Optical myOptical(19);
+
+if (myOptical.get_hue() > 190 &amp;&amp;
+    myOptical.get_hue() &lt; 220) {      // blue
+    pros::delay(500);
+    intakeMotor.move(-127);           // eject
+    myPiston.extend();                // flag up
+} else if (myOptical.get_hue() > 5 &amp;&amp;
+           myOptical.get_hue() &lt; 30) {  // red
+    pros::delay(500);
+    intakeMotor.move(-127);           // eject only
+} else {
+    myPiston.retract();
+    intakeMotor.move(127);            // keep intaking
+}
+pros::delay(10);</code></pre>
+<aside class="note"><b>From the screen, not the narration</b> The spoken version says move(127) for the red ball. The screen says −127, and the negative is what makes it eject. The 500 ms delay is deliberate — without it the ball is gone before you can see which one the sensor caught.</aside>
+</article>
+<article class="card">
+<h4>Distance: one threshold, one if</h4>
+<p class="sub">Simplest sensor here. Under 200 mm, put the flag up.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p3-37-distance-code-final.jpg" alt="The live version, with an earlier experiment commented out above it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1492s" target="_blank" rel="noopener">24:52</a>The live version, with an earlier experiment commented out above it</figcaption></figure>
+<figure class="shot"><img src="frames/p3-30-distance-test.jpg" alt="Hand within 200 mm, flag up; hand away, flag down" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=K_jgDWgIbrM&t=1525s" target="_blank" rel="noopener">25:25</a>Hand within 200 mm, flag up; hand away, flag down</figcaption></figure>
+</div>
+<pre class="code"><code>pros::Distance myDistance(7);
+
+if (myDistance.get_distance() &lt; 200) {   // mm
+    myPiston.extend();
+} else {
+    myPiston.retract();
+}</code></pre>
+<aside class="note"><b>Careful reading that frame</b> The block above the live code uses &gt; 100 and is an earlier experiment he abandoned. The working version is &lt; 200.</aside>
+</article>
+</section>
+<section id="part4" class="part" hidden>
+<header class="part-head"><p class="eyebrow">Another take on the same ground</p><h2>Setting Up LemLib Properly</h2><p class="src">Benny, team 57249C · BennyBuildsRobots — every frame below links into <a href="https://www.youtube.com/watch?v=82ZFOZqOUwA" target="_blank" rel="noopener">the original video</a>.</p></header>
+<article class="card">
+<h4>What this one adds</h4>
+<p class="sub">Same install, but with three things the three-part series never does.</p>
+<dl class="defs">
+<dt>Code in more than one file</dt><dd>robot_configs.cpp and a header, instead of everything in main.cpp</dd>
+<dt>A faster way to find ports</dt><dd>Tap a motor on the brain and watch which wire flashes on the robot</dd>
+<dt>Track width by arithmetic</dt><dd>Work it out from the C-channel width instead of measuring</dd>
+</dl>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">0:00 – 4:36</p><h3>Install, with the failure mode</h3><p>The same steps, plus what to do when the build breaks for no reason.</p></div></div>
+<article class="card">
+<h4>VS Code, PROS, then the toolchain prompt</h4>
+<p class="sub">If the prompt never appears, uninstall PROS, close VS Code completely, and reinstall.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p4-01-pros-extension-install.jpg" alt="Downloading VS Code — the same first step as part 1" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=105s" target="_blank" rel="noopener">1:45</a>Downloading VS Code — the same first step as part 1</figcaption></figure>
+<figure class="shot"><img src="frames/p4-03-create-project.jpg" alt="Create project, then pick a folder" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=180s" target="_blank" rel="noopener">3:00</a>Create project, then pick a folder</figcaption></figure>
+</div>
+<aside class="note"><b>Worth knowing</b> “A lot of build errors that don’t have anything to do with your code end up being a toolchain issue.” Reinstalling PROS is the fix, not editing your code.</aside>
+</article>
+<article class="card">
+<h4>Install LemLib from its own docs page</h4>
+<p class="sub">Two commands in the integrated terminal, same as part 2.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p4-04-lemlib-docs-download.jpg" alt="The project before LemLib is added" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=232s" target="_blank" rel="noopener">3:52</a>The project before LemLib is added</figcaption></figure>
+<figure class="shot"><img src="frames/p4-05-terminal-install.jpg" alt="Running the install from the PROS terminal" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=272s" target="_blank" rel="noopener">4:32</a>Running the install from the PROS terminal</figcaption></figure>
+</div>
+<aside class="note"><b>On a Mac</b> Copy the two commands one at a time and leave the trailing # comment out. Pasted whole, the shell treats the comment as part of the command and the install silently does nothing.</aside>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">4:36 – 6:37</p><h3>Put the configuration in its own file</h3><p>The habit that makes the rest of the season easier.</p></div></div>
+<article class="card">
+<h4>robot_configs.cpp, not main.cpp</h4>
+<p class="sub">He is explicit that most teams put everything in main and regret it.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-07-robot-configs-file.jpg" alt="A new robot_configs.cpp beside main.cpp, with LemLib installed below" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=326s" target="_blank" rel="noopener">5:26</a>A new robot_configs.cpp beside main.cpp, with LemLib installed below</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Right-click src</b> and add robot_configs.cpp. Ports, motors, the drivetrain and the chassis all live there.</li>
+<li><b>main.cpp keeps</b> only the competition functions and the include.</li>
+<li><b>The config itself</b> is copied from LemLib’s own configuration docs page and then edited, rather than typed from scratch.</li>
+</ul>
+<pre class="code"><code>// main.cpp
+#include "main.h"
+#include "lemlib/api.hpp"
+#include "lemlib_config.h"   // your own header</code></pre>
+</article>
+<article class="card">
+<h4>Turn Auto Save on before you do anything else</h4>
+<p class="sub">He calls this the critical tip, from having been caught by it himself.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-10-autosave.jpg" alt="File → Auto Save" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=398s" target="_blank" rel="noopener">6:38</a>File → Auto Save</figcaption></figure>
+</div>
+<aside class="note"><b>Why it matters</b> Without it you upload a build of the last saved file, change something, upload again, and see no difference — then spend an hour debugging code that was never compiled.</aside>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">6:37 – 10:05</p><h3>Find your ports in two minutes</h3><p>The best trick in any of these six videos.</p></div></div>
+<article class="card">
+<h4>Tap the motor on the brain, watch the wire flash</h4>
+<p class="sub">No notes, no tracing cables, no guessing.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p4-11-brain-devices.jpg" alt="Devices on the brain, picking the first motor" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=428s" target="_blank" rel="noopener">7:08</a>Devices on the brain, picking the first motor</figcaption></figure>
+<figure class="shot"><img src="frames/p4-12-wire-flash.jpg" alt="Looking under the robot: the wire for that port is flashing" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=458s" target="_blank" rel="noopener">7:38</a>Looking under the robot: the wire for that port is flashing</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Open Devices</b> on the brain and select a motor.</li>
+<li><b>Nudge it</b> — “click just slightly on the motor” — and the wire plugged into that port flashes on the robot.</li>
+<li><b>Write it down</b> as you go. He finds port 2 is the right middle motor, port 8 is the intake, port 10 is front right.</li>
+</ul>
+</article>
+<article class="card">
+<h4>What the minus signs actually mean</h4>
+<p class="sub">One side of the drivetrain is mounted backwards, so it has to spin the other way.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-14-negative-signs.jpg" alt="Left group negative, right group positive" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=512s" target="_blank" rel="noopener">8:32</a>Left group negative, right group positive</figcaption></figure>
+</div>
+<pre class="code"><code>pros::MotorGroup left_motor_group({-21, -16, -14},
+                                  pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({10, 2, 13},
+                                   pros::MotorGears::blue);</code></pre>
+<ul class="points">
+<li><b>The usual case</b> is all-negative on one side, all-positive on the other, because the two sides face opposite ways.</li>
+<li><b>Mixed signs within a side</b> usually mean stacked motors: two powered gears meshing must spin opposite ways, or they fight each other and the drive does not move.</li>
+</ul>
+<aside class="note"><b>A tip from him</b> Set every port to 99 first, then replace them one at a time as you identify them. A port you have not done yet is then obvious, and 99 is not a real port so nothing moves by accident.</aside>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">10:05 – 14:15</p><h3>The drivetrain numbers</h3><p>Including a way to get track width without a tape measure.</p></div></div>
+<article class="card">
+<h4>Track width, worked out instead of measured</h4>
+<p class="sub">His drive is a 25-hole C-channel with the wheels outside it.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-18-track-width-math.jpg" alt="Checking the measurement by hand anyway" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=692s" target="_blank" rel="noopener">11:32</a>Checking the measurement by hand anyway</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">C-channel</span><strong>12″</strong><span class="ts2">25 holes wide</span></div>
+<div class="tile"><span class="tl">Each overhang</span><strong>1.25″</strong><span class="ts2">outside to wheel centre</span></div>
+<div class="tile"><span class="tl">Track width</span><strong>9.5″</strong><span class="ts2">12 − 2 × 1.25</span></div>
+</div>
+<ul class="points">
+<li><b>The shortcut</b> a 25-hole C-channel is 12 inches, and an outside wheel sits about 1.25″ in from the edge.</li>
+<li><b>Or just measure</b> wheel centre to wheel centre and round to the nearest half inch. He does both and they agree.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The rest of the drivetrain line</h4>
+<p class="sub">His robot: 3.25″ omnis on a 450 rpm drive.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-20-wheel-ratio-drift.jpg" alt="robot_configs.cpp mid-edit — several values are still the template’s" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=748s" target="_blank" rel="noopener">12:28</a>robot_configs.cpp mid-edit — several values are still the template’s</figcaption></figure>
+</div>
+<pre class="code"><code>lemlib::Drivetrain drivetrain(&amp;left_motor_group,
+                              &amp;right_motor_group,
+                              9.5,                        // track width
+                              lemlib::Omniwheel::NEW_325, // 3.25″ omnis
+                              450,                        // rpm
+                              2                           // horizontalDrift
+);</code></pre>
+<aside class="note"><b>Reading that frame carefully</b> At this moment the file still shows the template’s 360 rpm, NEW_4 wheels and IMU port 10. He changes them as he talks. The block above is what he describes settling on, not what the screenshot shows.</aside>
+</article>
+<article class="card">
+<h4>Gearset, and why it changes the maths</h4>
+<p class="sub">The cartridge colour is not cosmetic — LemLib uses it to work out distance.</p>
+<ul class="points">
+<li><b>blue</b> is 600 rpm, green 200, red 100. Set it to match what is physically in the motors.</li>
+<li><b>Get it wrong</b> and “the calculation for how much you’ve moved is going to be different” — every movement comes out the wrong distance and no amount of PID tuning fixes it.</li>
+<li><b>Both groups</b> must carry the same gearset.</li>
+</ul>
+</article>
+<article class="card">
+<h4>No odometry pod? nullptr, and carry on</h4>
+<p class="sub">His tracking pod broke at states, so he runs on the IMU alone.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-22-nullptr-no-odom.jpg" alt="Both tracking wheels nulled out" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=852s" target="_blank" rel="noopener">14:12</a>Both tracking wheels nulled out</figcaption></figure>
+</div>
+<pre class="code"><code>lemlib::OdomSensors sensors(nullptr,  // vertical 1
+                            nullptr,  // vertical 2
+                            nullptr,  // horizontal 1
+                            nullptr,  // horizontal 2
+                            &amp;imu     // inertial sensor
+);</code></pre>
+<aside class="note"><b>Still worth doing</b> Heading from the IMU alone is enough to run turns and distance-sensor resets. You lose position tracking, not the whole library.</aside>
+</article>
+<div class="chapter"><span class="num">5</span><div><p class="eyebrow">14:15 – 18:19</p><h3>Wire the files together</h3><p>A header, so the rest of your code can see the chassis.</p></div></div>
+<article class="card">
+<h4>A header with extern declarations</h4>
+<p class="sub">This is what lets autonomous code in another file use the same chassis object.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p4-23-header-file.jpg" alt="Creating lemlib_config.h in include/" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=82ZFOZqOUwA&t=900s" target="_blank" rel="noopener">15:00</a>Creating lemlib_config.h in include/</figcaption></figure>
+</div>
+<pre class="code"><code>// lemlib_config.h
+#pragma once
+
+extern pros::MotorGroup left_motor_group;
+extern pros::MotorGroup right_motor_group;
+extern lemlib::Chassis chassis;
+extern pros::Motor intake;
+extern pros::Motor lever;</code></pre>
+<ul class="points">
+<li><b>extern means</b> “this exists somewhere else” — the real definitions stay in robot_configs.cpp.</li>
+<li><b>Then include it</b> from main.cpp, and every file that includes the header can drive the same robot.</li>
+</ul>
+</article>
+</section>
+<section id="part5" class="part" hidden>
+<header class="part-head"><p class="eyebrow">Another take on the same ground</p><h2>The Whole Install in One Sitting</h2><p class="src">Edward, team 439B · STEAM Labs — every frame below links into <a href="https://www.youtube.com/watch?v=4DwnphVdJZY" target="_blank" rel="noopener">the original video</a>.</p></header>
+<article class="card">
+<h4>What this one adds</h4>
+<p class="sub">Same author as parts 1–3, but one sitting — and it goes further at the end.</p>
+<dl class="defs">
+<dt>moveToPose</dt><dd>Arrive at a point already facing a chosen heading</dd>
+<dt>Pure pursuit</dt><dd>Draw a path in a browser, drop the file in, and follow it</dd>
+<dt>The horizontalDrift rule, stated correctly</dt><dd>With the reasoning — which is how we know part 2 has it backwards</dd>
+</dl>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">0:00 – 3:31</p><h3>Install</h3><p>VS Code to a LemLib project with the example code in it.</p></div></div>
+<article class="card">
+<h4>PROS, then pick V5</h4>
+<p class="sub">Version 4 of the kernel over version 3 — better docs and the 3-wire expander.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-02-create-project-v5.jpg" alt="Choosing v5 rather than cortex" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=118s" target="_blank" rel="noopener">1:58</a>Choosing v5 rather than cortex</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>The prompt</b> about the toolchain appears bottom-right. If it does not, close VS Code and reopen it.</li>
+<li><b>Restart afterwards</b> He recommends restarting VS Code once the toolchain finishes, to be sure.</li>
+</ul>
+</article>
+<article class="card">
+<h4>clangd, then the two LemLib commands</h4>
+<p class="sub">clangd is what makes LemLib’s headers resolve instead of showing as errors.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p5-04-clangd.jpg" alt="LemLib’s docs: the clangd section sits right above the install commands" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=168s" target="_blank" rel="noopener">2:48</a>LemLib’s docs: the clangd section sits right above the install commands</figcaption></figure>
+<figure class="shot"><img src="frames/p5-05-install-commands.jpg" alt="Installing clangd from the extensions tab" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=182s" target="_blank" rel="noopener">3:02</a>Installing clangd from the extensions tab</figcaption></figure>
+</div>
+<pre class="code"><code>pros c add-depot LemLib \
+  https://raw.githubusercontent.com/LemLib/LemLib/depot/stable.json
+pros c apply LemLib</code></pre>
+</article>
+<article class="card">
+<h4>Start from LemLib’s example project</h4>
+<p class="sub">Not a blank file — the GitHub example already has odometry and PID wired up.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p5-06-github-example.jpg" alt="Finding LemLib on GitHub" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=205s" target="_blank" rel="noopener">3:25</a>Finding LemLib on GitHub</figcaption></figure>
+<figure class="shot"><img src="frames/p5-07-motors-gearset.jpg" alt="The example pasted into main.cpp" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=228s" target="_blank" rel="noopener">3:48</a>The example pasted into main.cpp</figcaption></figure>
+</div>
+<aside class="note"><b>A mistake he has made</b> “Make sure you don’t mix these up, because we mixed them up once and it makes your PID go crazy.” He means the gearset — the same warning Benny gives.</aside>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">3:31 – 9:42</p><h3>The template, line by line</h3><p>Drawn in Paint, which works better than it sounds.</p></div></div>
+<article class="card">
+<h4>What the tracking centre actually is</h4>
+<p class="sub">The point on the robot that does not move when the robot turns on the spot.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-10-tracking-center-drawn.jpg" alt="Drawing it out: the drive base and its two wheels" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=312s" target="_blank" rel="noopener">5:12</a>Drawing it out: the drive base and its two wheels</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Find it</b> by imagining the robot spinning in place. The point that stays still is the tracking centre.</li>
+<li><b>Placement is free</b> — a horizontal encoder can go anywhere perpendicular to the drive wheels, a vertical one anywhere parallel. Only the offset changes.</li>
+<li><b>The offset</b> is the distance from the tracking centre to the centre of that wheel, in inches.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Which way the offset signs go</h4>
+<p class="sub">Easy to get backwards, and nothing warns you if you do.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-12-offset-signs.jpg" alt="Drawn straight onto the code: positive up, negative down" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=382s" target="_blank" rel="noopener">6:22</a>Drawn straight onto the code: positive up, negative down</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">Forward</span><strong>+</strong><span class="ts2">of the tracking centre</span></div>
+<div class="tile"><span class="tl">Backward</span><strong>−</strong><span class="ts2">of the tracking centre</span></div>
+<div class="tile"><span class="tl">Right</span><strong>+</strong><span class="ts2">of the tracking centre</span></div>
+<div class="tile"><span class="tl">Left</span><strong>−</strong><span class="ts2">of the tracking centre</span></div>
+</div>
+</article>
+<article class="card">
+<h4>horizontalDrift, stated the right way round</h4>
+<p class="sub">This is the video that settles what part 2 gets backwards.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-14-horizontal-drift.jpg" alt="The drivetrain block — the template’s comment says the same thing" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=450s" target="_blank" rel="noopener">7:30</a>The drivetrain block — the template’s comment says the same thing</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">Omni wheels</span><strong>2</strong><span class="ts2">horizontalDrift</span></div>
+<div class="tile"><span class="tl">Traction wheels</span><strong>8</strong><span class="ts2">horizontalDrift</span></div>
+</div>
+<ul class="points">
+<li><b>His reasoning</b> omni wheels let the robot slide sideways easily, so it has to turn gently — 2. Traction wheels resist being pushed sideways, “so we can turn faster” — 8.</li>
+<li><b>That second clause</b> is the part part 2 leaves out, and it is the part that fixes the direction of the rule in your head.</li>
+</ul>
+<aside class="note"><b>Cross-check</b> LemLib’s own source says “Recommended value of 2 if not using traction wheels, 8 if using traction wheels”. This video, the template’s comment and the library all agree.</aside>
+</article>
+<article class="card">
+<h4>What odometry setup he recommends</h4>
+<p class="sub">One vertical wheel, one horizontal wheel, and an inertial sensor.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-16-odom-recommend.jpg" alt="The sensors struct and the drive curves below it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=512s" target="_blank" rel="noopener">8:32</a>The sensors struct and the drive curves below it</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Two vertical wheels</b> “doesn’t really work well” for heading in his experience — use the IMU for that instead.</li>
+<li><b>The horizontal wheel</b> is what catches sideways movement: arcs, and being shoved by another robot.</li>
+<li><b>Leave the drive curves</b> at their defaults to start with.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">9:42 – 14:31</p><h3>The four movement functions</h3><p>If you only learn four things in LemLib, he says these are them.</p></div></div>
+<article class="card">
+<h4>moveToPoint, and the parameters worth using</h4>
+<p class="sub">Three required arguments, and four optional ones that do most of the work.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-18-movetopoint-params.jpg" alt="A worked list of nearly every LemLib command, with the signature tooltip" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=668s" target="_blank" rel="noopener">11:08</a>A worked list of nearly every LemLib command, with the signature tooltip</figcaption></figure>
+</div>
+<pre class="code"><code>void moveToPoint(float x, float y, int timeout,
+                 lemlib::MoveToPointParams params = {},
+                 bool async = true);
+
+chassis.moveToPoint(0, 10, 1000,
+                    {.forwards = false, .maxSpeed = 64});</code></pre>
+<ul class="points">
+<li><b>timeout</b> is how long it may spend trying, in milliseconds.</li>
+<li><b>forwards = false</b> to approach a goal back-first — his example is a goal clamp mounted at the rear.</li>
+<li><b>maxSpeed</b> runs 0 to 127, so 64 is half.</li>
+<li><b>async</b> defaults to true. Set it false to make the next line wait.</li>
+</ul>
+</article>
+<article class="card">
+<h4>moveToPose adds a heading</h4>
+<p class="sub">Arrive at the point already facing the way you want.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-19-movetopose.jpg" alt="Drawn out: same destination, but a required heading on arrival" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=748s" target="_blank" rel="noopener">12:28</a>Drawn out: same destination, but a required heading on arrival</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>moveToPoint</b> takes the fastest route and ends facing whatever way it happened to arrive.</li>
+<li><b>moveToPose</b> works out its own curve so it arrives at the point already on the heading you asked for.</li>
+<li><b>Which to use</b> — point for speed and for chaining, pose when the ending angle matters.</li>
+</ul>
+</article>
+<article class="card">
+<h4>turnToHeading and swingToHeading</h4>
+<p class="sub">Spin about the centre, or pivot about one locked side.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-20-turn-swing.jpg" alt="The turning functions in the same worked list" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=808s" target="_blank" rel="noopener">13:28</a>The turning functions in the same worked list</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.turnToHeading(90, 1000);
+
+chassis.swingToHeading(90, lemlib::DriveSide::LEFT, 1000);</code></pre>
+<aside class="note"><b>Why he prefers swings</b> For aligning to a goal he finds swings “much faster and much more reliable” than turning on the spot — though a swing moves the robot, so the x, y changes too.</aside>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">14:31 – 17:35</p><h3>Pure pursuit</h3><p>Draw the path in a browser, download it, follow it.</p></div></div>
+<article class="card">
+<h4>Draw the path at path.jerryio</h4>
+<p class="sub">Set the format to LemLib v0.5 or the file will not load.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p5-21-pure-pursuit.jpg" alt="A smooth path, drawn out by hand first" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=900s" target="_blank" rel="noopener">15:00</a>A smooth path, drawn out by hand first</figcaption></figure>
+<figure class="shot"><img src="frames/p5-22-pathjerryio.jpg" alt="path.jerryio, with the format set to LemLib v0.5" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=935s" target="_blank" rel="noopener">15:35</a>path.jerryio, with the format set to LemLib v0.5</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Right-click</b> to start the path, then add waypoints.</li>
+<li><b>Per-point speed</b> and robot orientation can both be set.</li>
+<li><b>Enter your robot’s</b> width and height and it draws the bounding box, so you can see what will actually fit.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Drop the file in, then follow it</h4>
+<p class="sub">The path goes in static/, gets an ASSET entry, and is followed by name.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-23-chassis-follow.jpg" alt="chassis.follow, with the tooltip explaining lookahead" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=1018s" target="_blank" rel="noopener">16:58</a>chassis.follow, with the tooltip explaining lookahead</figcaption></figure>
+</div>
+<pre class="code"><code>ASSET(examplefile_jerryio_txt);   // outside any function
+
+chassis.follow(examplefile_jerryio_txt,
+               15,     // lookahead, inches
+               4000,   // timeout
+               false); // drive backwards along the path</code></pre>
+<ul class="points">
+<li><b>Download as</b> a .txt into your project’s static/ folder.</li>
+<li><b>lookahead</b> is how far down the path the robot aims. Larger is faster but follows the path less accurately.</li>
+<li><b>His advice</b> learn the four basic functions first. Pure pursuit is what teams use at Worlds, not where you start.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">5</span><div><p class="eyebrow">17:35 – 23:03</p><h3>Driver control</h3><p>Buttons, pneumatics, and the toggle — with one fix part 1 leaves out.</p></div></div>
+<article class="card">
+<h4>A pneumatic toggle that does not chatter</h4>
+<p class="sub">Same nested-if pattern as part 1, plus the delay that makes it usable.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p5-24-pneumatics-toggle.jpg" alt="The toggle, written out in opcontrol" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=4DwnphVdJZY&t=1275s" target="_blank" rel="noopener">21:15</a>The toggle, written out in opcontrol</figcaption></figure>
+</div>
+<pre class="code"><code>bool pistonToggle = false;
+
+if (controller.get_digital(DIGITAL_R1)) {
+    if (pistonToggle == false) {
+        myPiston1.extend();
+        pistonToggle = true;
+    } else {
+        myPiston1.retract();
+        pistonToggle = false;
+    }
+    pros::delay(500);   // &lt;- the bit part 1 omits
+}</code></pre>
+<aside class="note"><b>Two ways to solve it</b> Part 1 uses get_digital_new_press, which fires once per press. Here he uses plain get_digital plus a 500 ms delay. Both stop the piston flapping while the button is held; the new_press version does not stall the loop.</aside>
+</article>
+</section>
+<section id="part6" class="part" hidden>
+<header class="part-head"><p class="eyebrow">Another take on the same ground</p><h2>Making a World-Class Auton</h2><p class="src">Ethan, team 10B · Burnout Robotics — every frame below links into <a href="https://www.youtube.com/watch?v=JDt0iOA2BPg" target="_blank" rel="noopener">the original video</a>.</p></header>
+<article class="card">
+<h4>What this one adds</h4>
+<p class="sub">No installing. A line-by-line read of an autonomous that actually ran at a signature event.</p>
+<dl class="defs">
+<dt>Real competition code</dt><dd>Every number comes from a routine that scored, not from a template</dd>
+<dt>The parameters, in anger</dt><dd>minSpeed, maxSpeed, earlyExitRange and lead, with the reason for each value</dd>
+<dt>Resetting position mid-routine</dt><dd>Distance sensors and setPose, because odometry drifts</dd>
+</dl>
+<aside class="note"><b>Different robot, different game</b> This is a Push Back robot with traction wheels and three distance sensors. The technique carries over; the coordinates and constants do not.</aside>
+</article>
+<div class="chapter"><span class="num">1</span><div><p class="eyebrow">0:00 – 2:42</p><h3>Plan before you code</h3><p>Two steps that happen away from the keyboard.</p></div></div>
+<article class="card">
+<h4>Decide the physical route first</h4>
+<p class="sub">Drive it, push the robot through it, or work it out on paper — but settle it before coding.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-01-route-plan.jpg" alt="The field, with the route planned over it" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=85s" target="_blank" rel="noopener">1:25</a>The field, with the route planned over it</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>His route</b> intake a three-block stack and a two-block line, score at the long goal, empty the match loader into the high goal, then push the scored blocks further in.</li>
+<li><b>Only then</b> does any code get written. The coding step becomes transcription rather than design.</li>
+</ul>
+</article>
+<article class="card">
+<h4>LemLib’s coordinate plane</h4>
+<p class="sub">A Cartesian grid in inches, with the robot at the origin until you say otherwise.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-02-coordinate-plane.jpg" alt="Drawn out: the robot starts at (0, 0)" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=118s" target="_blank" rel="noopener">1:58</a>Drawn out: the robot starts at (0, 0)</figcaption></figure>
+</div>
+<ul class="points">
+<li><b>Bird’s eye view</b> with the robot facing along positive Y.</li>
+<li><b>Each unit</b> is one inch.</li>
+<li><b>(5, 10) means</b> five inches right and ten forward, relative to wherever the robot last set its position.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Record the points by driving to them</h4>
+<p class="sub">The same trick as part 3, used systematically before any auton is written.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-03-record-points.jpg" alt="The brain printing X, Y, Theta while the robot is pushed around" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=152s" target="_blank" rel="noopener">2:32</a>The brain printing X, Y, Theta while the robot is pushed around</figcaption></figure>
+</div>
+<pre class="code"><code>// X: 47.935673
+// Y: 18.574652
+// Theta: -1.977289</code></pre>
+<ul class="points">
+<li><b>Start the driver code</b> and drive or push the robot to each point on the route in turn.</li>
+<li><b>Write down</b> the printed coordinates as you go. He had the whole list before he opened the autonomous function.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">2</span><div><p class="eyebrow">2:42 – 7:14</p><h3>The movement functions</h3><p>The same four as part 5, chosen for different reasons.</p></div></div>
+<article class="card">
+<h4>moveToPoint or moveToPose</h4>
+<p class="sub">They differ by one argument, and that changes which one you want.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-04-movetopoint-vs-pose.jpg" alt="The two signatures, side by side" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=178s" target="_blank" rel="noopener">2:58</a>The two signatures, side by side</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.moveToPoint(x, y, timeout, {parameters});
+chassis.moveToPose(x, y, theta, timeout, {parameters});</code></pre>
+<ul class="points">
+<li><b>moveToPoint</b> makes a smoother path and is easier to chain into the next movement.</li>
+<li><b>moveToPose</b> is more accurate and more precise, because it also controls the heading you arrive on.</li>
+<li><b>His default</b> is moveToPoint for most of a routine, moveToPose where the ending angle has to be right.</li>
+</ul>
+</article>
+<article class="card">
+<h4>Turning, and when to swing instead</h4>
+<p class="sub">A swing was the only way to get away from the goal without hitting it.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-07-swing-to-heading.jpg" alt="swingToHeading with the left side locked" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=322s" target="_blank" rel="noopener">5:22</a>swingToHeading with the left side locked</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.turnToHeading(-85, 350);
+
+chassis.swingToHeading(0, lemlib::DriveSide::LEFT, 950,
+                       {.minSpeed = 10, .earlyExitRange = 25});</code></pre>
+<ul class="points">
+<li><b>Headings are absolute</b> measured clockwise from where the robot last set its pose. −85 is 85° counterclockwise.</li>
+<li><b>It takes the short way</b> round unless you tell it otherwise.</li>
+<li><b>The swing here</b> locks the inside of the drive and spins the outside, which walks the robot away from the long goal’s base instead of pivoting into it.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">3</span><div><p class="eyebrow">7:14 – 10:52</p><h3>Knowing where you really are</h3><p>The part that separates a routine that works once from one that works every time.</p></div></div>
+<article class="card">
+<h4>Distance sensors, and resetting the pose</h4>
+<p class="sub">“Even with a tracking wheel, the robot may not be where the brain thinks it is.”</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-11-setpose-trig.jpg" alt="waitUntilDone, then a setPose computed from a distance sensor" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=482s" target="_blank" rel="noopener">8:02</a>waitUntilDone, then a setPose computed from a distance sensor</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.waitUntilDone();
+chassis.setPose(
+    (465 - distance_right.get()
+        * std::cos((chassis.getPose().theta - 180)
+                   * std::acos(-1) / 180.0)) * -0.0393701,
+    chassis.getPose().y,          // leave Y alone
+    chassis.getPose().theta);     // leave heading alone</code></pre>
+<ul class="points">
+<li><b>Three sensors</b> on this robot — left, right and front, each parallel to a face.</li>
+<li><b>The trigonometry</b> the reading is the hypotenuse, the IMU heading is the angle, so the cosine gives the true perpendicular distance to the wall.</li>
+<li><b>465 mm</b> is how far the long goal sits from that wall; 0.0393701 converts millimetres to inches; std::acos(-1) is π.</li>
+</ul>
+</article>
+<article class="card">
+<h4>waitUntilDone, cancelMotion and arcade</h4>
+<p class="sub">Three small commands that make the difference between smooth and clumsy.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p6-14-cancel-motion.jpg" alt="cancelMotion, followed straight by an arcade push" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=578s" target="_blank" rel="noopener">9:38</a>cancelMotion, followed straight by an arcade push</figcaption></figure>
+<figure class="shot"><img src="frames/p6-15-arcade.jpg" alt="arcade driving the robot hard into the goal, then stopping" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=608s" target="_blank" rel="noopener">10:08</a>arcade driving the robot hard into the goal, then stopping</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.waitUntilDone();   // finish before the reset
+chassis.cancelMotion();    // abandon whatever is running
+chassis.arcade(-105, 0);   // raw drive: throttle, turn
+pros::delay(350);
+chassis.arcade(0, 0);
+chassis.setPose(0, 0, chassis.getPose().theta - 180);</code></pre>
+<ul class="points">
+<li><b>arcade has no timeout</b> and no idea about heading. It just drives until something else takes over.</li>
+<li><b>He uses it</b> to ram the robot squarely into the goal’s V-shaped base — which both scores and puts the robot in a known place, so he can reset the pose again right after.</li>
+</ul>
+</article>
+<div class="chapter"><span class="num">4</span><div><p class="eyebrow">12:35 – 17:02</p><h3>The parameters</h3><p>“Just as important as the values in the functions themselves.”</p></div></div>
+<article class="card">
+<h4>minSpeed and maxSpeed</h4>
+<p class="sub">One buys accuracy, the other buys the ability to chain movements.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-17-min-max-speed.jpg" alt="A moveToPose carrying four parameters at once" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=778s" target="_blank" rel="noopener">12:58</a>A moveToPose carrying four parameters at once</figcaption></figure>
+</div>
+<div class="tiles">
+<div class="tile"><span class="tl">Match loader</span><strong>40</strong><span class="ts2">maxSpeed</span></div>
+<div class="tile"><span class="tl">High goal</span><strong>60</strong><span class="ts2">maxSpeed</span></div>
+<div class="tile"><span class="tl">Approach</span><strong>105</strong><span class="ts2">maxSpeed</span></div>
+</div>
+<ul class="points">
+<li><b>Low maxSpeed</b> where precision matters — 40 into the match loader so blocks are not knocked out, 60 into the high goal so nothing jams.</li>
+<li><b>minSpeed</b> stops the robot slowing to a crawl as it finishes, which is what lets the next movement pick up smoothly.</li>
+<li><b>Both run</b> 0 to 127, and both work on turns as well as moves.</li>
+</ul>
+</article>
+<article class="card">
+<h4>earlyExitRange is how you chain movements</h4>
+<p class="sub">A radius around the target. Get inside it and the move ends early.</p>
+<div class="shots">
+<figure class="shot"><img src="frames/p6-18-early-exit-range.jpg" alt="earlyExitRange = 12 on the opening movement" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=815s" target="_blank" rel="noopener">13:35</a>earlyExitRange = 12 on the opening movement</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.moveToPoint(-11, 5, 2500,
+    {.maxSpeed = 80, .minSpeed = 20, .earlyExitRange = 12});</code></pre>
+<ul class="points">
+<li><b>A larger range</b> means the robot does not slow down before the end of the move, so two movements read as one.</li>
+<li><b>Units</b> inches for moveToPoint and moveToPose, degrees for the turns.</li>
+<li><b>Better than timeouts</b> for chaining — you can cut a movement short by shortening its timeout, but he finds exit range far more consistent.</li>
+</ul>
+</article>
+<article class="card">
+<h4>The fast-then-slow pattern</h4>
+<p class="sub">Two movements to one destination, because one cannot be both quick and careful.</p>
+<ul class="points">
+<li><b>First movement</b> high maxSpeed, a minSpeed, and a big earlyExitRange — it covers the distance and bails out early.</li>
+<li><b>Second movement</b> low maxSpeed, no exit range — it arrives slowly and accurately.</li>
+<li><b>The effect</b> the robot sprints at the match loader and then visibly slows just before it. Setting a low speed for the whole move would waste most of the fifteen seconds.</li>
+</ul>
+</article>
+<article class="card">
+<h4>horizontalDrift and lead, on moveToPose</h4>
+<p class="sub">Two parameters that only apply when a heading is involved.</p>
+<div class="shots two">
+<figure class="shot"><img src="frames/p6-21-horizontal-drift-lead.jpg" alt="Both set on the final approaches to the long goal" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=990s" target="_blank" rel="noopener">16:30</a>Both set on the final approaches to the long goal</figcaption></figure>
+<figure class="shot"><img src="frames/p6-22-lead-curve.jpg" alt="Drawn out: how curvy the approach is" loading="lazy" width="1000" height="563"><figcaption><a class="ts" href="https://www.youtube.com/watch?v=JDt0iOA2BPg&t=1015s" target="_blank" rel="noopener">16:55</a>Drawn out: how curvy the approach is</figcaption></figure>
+</div>
+<pre class="code"><code>chassis.moveToPose(0, 33, 180, 1150,
+    {.forwards = false, .horizontalDrift = 8,
+     .lead = 0.1, .maxSpeed = 105});</code></pre>
+<ul class="points">
+<li><b>horizontalDrift = 8</b> because this robot has traction wheels. The same rule part 5 states and part 2 gets backwards.</li>
+<li><b>lead near 0</b> turns towards the point, drives straight, then turns to the heading — rigid, predictable.</li>
+<li><b>lead at 0.4 to 0.5</b> sweeps a smooth curve into the point instead. “Lead is way more important” than drift, he says.</li>
+</ul>
+</article>
+</section>
+</div>
+<div class="caveats"><div class="wrap"><h2>What these notes do not verify</h2><p class="sub">Read this before you copy a number into your own project.</p><dl class="defs"><dt>Every port, coordinate and constant belongs to that robot.</dt><dd>Port maps, track widths, PID gains, field coordinates and hue ranges came from four different robots. Read your own off the brain.</dd><dt>One value here deliberately contradicts its video.</dt><dd>horizontalDrift is 2 for omni wheels and 8 for traction. Part 2 says it the other way round and sets 8 on an omni drive. Parts 5 and 6 state it correctly, and so does LemLib’s source.</dd><dt>horizontalDrift is the only thing anyone checked against LemLib.</dt><dd>Everything else — argument order, defaults, enum names — is as the frames show it, nothing more. The six videos also span several LemLib versions, so a signature may have changed since.</dd><dt>The videos disagree with each other in places.</dt><dd>Part 1 has left = 3, 4, 5 while part 2 has left = 8, 9, 10. Parts 1 and 5 solve the pneumatic toggle two different ways. Neither is wrong; they are different robots and different habits.</dd><dt>Some things come from the screen, not the narration.</dt><dd>.direction on part 3’s second 180° turn, and move(−127) in its red branch. The spoken version omits the first and gets the second backwards.</dd><dt>A few frames catch a file mid-edit.</dt><dd>Part 4’s drivetrain screenshot still shows template values he changes moments later, and part 5 walks through LemLib’s example without configuring a real robot. Both are flagged where they appear.</dd><dt>Code was read off video frames, not from a repository.</dt><dd>Each block was transcribed from the screenshot beside it, and every timestamp links to the exact second.</dd><dt>A few notes are ours, not theirs.</dt><dd>Declaring flagState outside the while loop, the warning about stale template comments, and the comparison of the two toggle approaches. All marked where they appear.</dd></dl></div></div>
+<div class="wrap"><p class="foot">Built from 1,000&nbsp;px frames captured from the six videos. Parts 1 to 3 also exist as PowerPoint decks alongside these notes.</p></div>
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')];
+const parts=[...document.querySelectorAll('.part')];
+function show(id,push){
+  tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.part===id)));
+  parts.forEach(s=>{s.hidden=(s.id!=='part'+id)});
+  if(push&&location.hash!=='#part'+id){history.replaceState(null,'','#part'+id)}
+  window.scrollTo({top:0,behavior:'instant'});
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.part,true)));
+addEventListener('hashchange',()=>{
+  const m=/^#part([1-6])$/.exec(location.hash); if(m) show(m[1],false);
+});
+const m=/^#part([1-6])$/.exec(location.hash);
+show(m?m[1]:'1',false);
+</script>
+</body>
+</html>
