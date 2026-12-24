@@ -4,6 +4,8 @@ Team study notes on six VEX V5 programming tutorials: installing the PROS toolch
 
 **Live:** <https://miayumengli.github.io/vexlemlib-notes/>
 
+These six videos come from a larger reading list: [vex-pros-lemlib-tutorials](https://github.com/miayumengli/vex-pros-lemlib-tutorials) ranks and summarizes 49 PROS and LemLib tutorials in learning order.
+
 ## Files
 
 | File | What it is |
